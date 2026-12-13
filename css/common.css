@@ -154,3 +154,17 @@ footer {
     scroll-behavior: auto;
   }
 }
+footer button {
+  background: white;
+  color: var(--brand-blue);
+}
+
+footer button:focus-visible {
+  outline-color: white;
+}
+
+@media print {
+  footer {
+    display: none !important;
+  }
+}
