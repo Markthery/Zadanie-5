@@ -126,3 +126,28 @@
   #home .hero-clouds i:nth-child(3) { transform: translateX(30%); }
 }
 @media print { #home.brand-hero { display: none; } }
+
+/* Плавное исчезновение облаков у краёв */
+#home .hero-clouds {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+
+#home .hero-clouds-front {
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      #000 7%,
+      #000 93%,
+      transparent
+    ),
+    linear-gradient(transparent, #000 45%);
+
+  mask-composite: intersect;
+}
