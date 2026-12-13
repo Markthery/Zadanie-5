@@ -1,0 +1,83 @@
+/* Бриф AERA. Все стили ограничены разделом #brief. */
+#brief {overflow:hidden; color:var(--brand-blue); background:#fff;}
+#brief .brief-top {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:12px;}
+#brief .brief-heading {display:grid;grid-template-columns: minmax(0, 1fr) minmax(90px, 23%);gap:20px;align-items:center;margin:clamp(35px,6vw,90px) 0 24px;}
+#brief .brief-heading h2 {margin:0;font-size:clamp(40px,8.5vw,142px);line-height:.96;letter-spacing:-.075em;overflow-wrap:anywhere;}
+#brief .brief-heading h2 span {display:block;}
+#brief .brief-heading-plane {width:100%;height:auto;}
+#brief .brief-intro {max-width:780px;font-size:clamp(18px,2.4vw,30px);line-height:1.35;letter-spacing:-.025em;margin:0 0 clamp(35px,6vw,80px);}
+#brief .brief-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+#brief .brief-item {display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:clamp(16px,2.6vw,36px);overflow:hidden;background:#dce8ff;color:#2348eb;}
+#brief .brief-goal {background:#2348eb;color:#fff;}
+#brief .brief-character {background:#10245e;color:#fff;}
+#brief .brief-card-meta {display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;gap:10px;}
+#brief .brief-card-meta span:last-child {font-size:22px;line-height:1;}
+#brief .brief-art {display:block;width:100%;height:auto;max-height:200px;margin:20px 0;overflow:hidden;}
+#brief .brief-item h3 {font-size:clamp(23px,3vw,44px);line-height:1.05;letter-spacing:-.055em;margin:0 0 10px;}
+#brief .brief-item p {font-size:clamp(15px,1.35vw,19px);margin:0;line-height:1.35;overflow-wrap:anywhere;}
+#brief .brief-item .brief-detail {font-size:13px;margin-top:12px;opacity:.85;}
+#brief .brief-ticker {overflow:hidden;margin:26px 0 clamp(70px,10vw,140px);padding:16px 0;border-block:1px solid currentColor;}
+#brief .brief-ticker-track {display:flex;width:max-content;font-weight:900;font-size:clamp(22px,4vw,56px);letter-spacing:-.045em;white-space:nowrap;}
+#brief .brief-ticker-track span {padding-right:.4em;}
+#brief .brief-editor-heading {font-size:clamp(38px,7vw,100px);line-height:.95;letter-spacing:-.065em;margin:32px 0 12px;}
+#brief .brief-editor > p {font-size:clamp(16px,2vw,24px);margin-bottom:28px;}
+#brief .brief-editor-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:stretch;}
+#brief .brief-controls {min-width:0;display:flex;flex-direction:column;align-items:stretch;}
+#brief .brief-controls label {font-size:13px;font-weight:600;}
+#brief .brief-controls input {width:100%;min-width:0;border:0;border-bottom:1px solid currentColor;border-radius:0;color:inherit;background:transparent;padding:10px 0;font:inherit;font-size:clamp(18px,2vw,26px);}
+#brief .brief-controls input[aria-invalid=true] {border-color:#a62920;}
+#brief .brief-error {color:#a62920;font-size:13px;margin:4px 0 14px;min-height:1.5em;}
+#brief .brief-option-label {font-size:13px;font-weight:600;margin:0 0 10px;}
+#brief .brief-options {display:flex;flex-wrap:wrap;gap:8px;}
+#brief .brief-options button {background:#fff;border:1px solid currentColor;color:#2348eb;padding:9px 12px;font-size:14px;transition:background .22s,color .22s,transform .22s;}
+#brief .brief-options button[aria-pressed=true], #brief .brief-options button:hover {background:#2348eb;color:white;border-color:#2348eb;}
+#brief .brief-options button:hover {transform:translateY(-2px);}
+#brief .brief-text-button {background:transparent;color:inherit;padding:5px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start;text-transform:none;letter-spacing:normal;}
+#brief #brief-reset {margin-top:22px;}
+#brief .brief-note {font-size:12px;opacity:.8;}
+#brief .brief-preview {background:#2348eb;color:white;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,40px);overflow:hidden;isolation:isolate;}
+#brief .brief-preview-meta {display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.08em;}
+#brief .brief-preview-art {display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0;}
+#brief .brief-preview-art svg {width:40%;max-width:180px;height:auto;}
+#brief #brief-preview-name {font-size:clamp(28px,6vw,84px);line-height:1;letter-spacing:-.06em;max-width:100%;overflow-wrap:anywhere;}
+#brief #brief-preview-slogan {font-size:clamp(16px,2vw,26px);max-width:100%;overflow-wrap:anywhere;}
+#brief .brief-next {display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid currentColor;margin-top:48px;padding-top:16px;color:inherit;text-decoration:none;font-weight:600;}
+#brief .brief-next span {font-size:34px;transition:transform .25s;}
+#brief .brief-next:hover span {transform:translate(4px,-4px);}
+/* Анимации запускаются только после подключения JS. */
+@media (prefers-reduced-motion:no-preference) {
+  #brief.brief-motion-ready .brief-reveal {opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .8s cubic-bezier(.16,1,.3,1);}
+  #brief.brief-motion-ready .brief-reveal.is-visible {opacity:1;transform:none;}
+  #brief .brief-heading.is-visible h2 span {animation:briefHeadline .9s cubic-bezier(.16,1,.3,1) both;}
+  #brief .brief-heading.is-visible h2 span:nth-child(2) {animation-delay:.12s;}
+  #brief .brief-heading.is-visible .brief-heading-plane {animation:briefPlane .95s cubic-bezier(.16,1,.3,1) .18s both;}
+  #brief .brief-grid.is-visible .brief-item {animation:briefCard .8s cubic-bezier(.16,1,.3,1) both;}
+  #brief .brief-grid.is-visible .brief-item:nth-child(2) {animation-delay:.12s;}
+  #brief .brief-grid.is-visible .brief-item:nth-child(3) {animation-delay:.24s;}
+  #brief .brief-route {animation:briefRoute 1.8s linear infinite;}
+  #brief .brief-person-one {transform-origin:98px 57px;animation:briefBeacon 2.4s ease-in-out infinite;}
+  #brief .brief-person-two {transform-origin:196px 111px;animation:briefBeacon 2.4s .6s ease-in-out infinite;}
+  #brief .brief-person-three {transform-origin:150px 80px;animation:briefBeacon 2.4s 1.2s ease-in-out infinite;}
+  #brief .brief-radar-arm {transform-origin:150px 80px;animation:briefRadar 3.2s linear infinite;}
+  #brief .brief-radar-ring {transform-origin:150px 80px;animation:briefBeacon 2s ease-in-out infinite;}
+  #brief .brief-wave-one,#brief .brief-wave-two,#brief .brief-wave-three {animation:briefWave 2.6s ease-in-out infinite;}
+  #brief .brief-wave-two {animation-delay:-.35s;} #brief .brief-wave-three {animation-delay:-.7s;}
+  #brief .brief-arrow {animation:briefArrow 2.6s ease-in-out infinite;}
+  #brief .brief-ticker-track {animation:briefTicker 20s linear infinite;}
+  #brief .brief-preview .brief-changed {animation:briefChange .42s cubic-bezier(.16,1,.3,1) both;}
+}
+@keyframes briefHeadline {from{opacity:0;transform:translateY(35px) skewY(4deg);}to{opacity:1;transform:none;}}
+@keyframes briefPlane {from{opacity:0;transform:translate(-65px,30px) scale(.8);}to{opacity:1;transform:none;}}
+@keyframes briefCard {from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:none;}}
+@keyframes briefRoute {to{stroke-dashoffset:-40;}}
+@keyframes briefBeacon {0%,100%{opacity:.55;transform:scale(.8);}50%{opacity:1;transform:scale(1.25);}}
+@keyframes briefRadar {to{transform:rotate(360deg);}}
+@keyframes briefWave {0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+@keyframes briefArrow {0%,100%{transform:translate(0,0);}50%{transform:translate(12px,-12px);}}
+@keyframes briefTicker {to{transform:translateX(-50%);}}
+@keyframes briefChange {from{opacity:.2;transform:translateY(12px);}to{opacity:1;transform:none;}}
+#brief.brief-motion-paused *,#brief.brief-motion-paused *::before,#brief.brief-motion-paused *::after {animation:none!important;transition:none!important;}
+#brief.brief-motion-paused .brief-reveal {opacity:1!important;transform:none!important;}
+@media(max-width:700px){#brief .brief-grid,#brief .brief-editor-grid {grid-template-columns:1fr;}#brief .brief-heading {grid-template-columns:1fr 90px;gap:8px;}#brief .brief-heading h2{font-size:clamp(32px,8.5vw,60px);}#brief .brief-art {max-height:145px;}#brief .brief-item {min-height:235px;}#brief .brief-preview {min-height:260px;}}
+@media(prefers-reduced-motion:reduce){#brief #brief-motion{display:none;}#brief * {animation:none!important;transition:none!important;}}
+@media print{#brief .brief-editor,#brief .brief-ticker,#brief .brief-art,#brief .brief-heading-plane {display:none!important;}#brief .brief-reveal{opacity:1!important;transform:none!important;animation:none!important;}#brief .brief-item{color:#2348eb;background:white;}}
