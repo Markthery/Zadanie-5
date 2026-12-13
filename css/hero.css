@@ -127,96 +127,48 @@
 }
 @media print { #home.brand-hero { display: none; } }
 
-/* Плавное исчезновение облаков у краёв */
-#home .hero-clouds {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 7%,
-    #000 93%,
-    transparent
-  );
-}
-
-#home .hero-clouds-front {
-  mask-image:
-    linear-gradient(
-      to right,
-      transparent,
-      #000 7%,
-      #000 93%,
-      transparent
-    ),
-    linear-gradient(transparent, #000 45%);
-
-  mask-composite: intersect;
-}
-
-/* Анимация сборки логотипа AERA */
-
+/* Полёт и сборка графического знака */
 #home .hero-mark {
   width: clamp(90px, 23vw, 300px);
   overflow: visible;
+  transform-origin: center;
+  animation: aera-plane-flight 3.2s linear both;
 }
-
-#home .plane-upper,
-#home .plane-lower {
+#home .plane-upper, #home .plane-lower {
   transform-box: fill-box;
   transform-origin: center;
 }
-
-#home .plane-upper {
-  animation: plane-upper-arrive 1.8s
-    cubic-bezier(.16, 1, .3, 1) both;
-}
-
 #home .plane-lower {
-  animation: plane-lower-arrive 1.8s
-    cubic-bezier(.16, 1, .3, 1) .25s both;
+  animation: aera-wing-dock 3.2s linear both;
 }
-
 #home .hero-wordmark {
-  animation: wordmark-arrive 1.2s
-    cubic-bezier(.16, 1, .3, 1) .9s both;
+  animation: aera-wordmark-in .85s cubic-bezier(.16,1,.3,1) 2.35s both;
 }
-
-@keyframes plane-upper-arrive {
-  from {
-    transform: translate(-120%, -70%) rotate(-12deg);
-    opacity: 0;
-  }
-  to {
-    transform: translate(0, 0) rotate(0);
-    opacity: 1;
-  }
+@keyframes aera-plane-flight {
+  0% { transform: translate(-230.0%, -152.7%) rotate(38.2deg); }
+  12% { transform: translate(-202.4%, -126.8%) rotate(40.5deg); }
+  24% { transform: translate(-169.2%, -93.5%) rotate(41.2deg); }
+  36% { transform: translate(-132.9%, -57.7%) rotate(39.7deg); }
+  48% { transform: translate(-96.9%, -26.2%) rotate(35.8deg); }
+  60% { transform: translate(-64.2%, -4.6%) rotate(29.2deg); }
+  72% { transform: translate(-35.1%, 5.7%) rotate(19.5deg); }
+  84% { transform: translate(-14.0%, 5.3%) rotate(9.0deg); }
+  92% { transform: translate(-3.9%, 2.0%) rotate(2.7deg); }
+  100% { transform: translate(0.0%, 0.0%) rotate(0.0deg); }
 }
-
-@keyframes plane-lower-arrive {
-  from {
-    transform: translate(180%, 100%) rotate(15deg);
-    opacity: 0;
-  }
-  to {
-    transform: translate(0, 0) rotate(0);
-    opacity: 1;
-  }
+/* Крыло догоняет корпус в его локальной системе координат. */
+@keyframes aera-wing-dock {
+  0%, 12% { transform: translate(-135%, 42%); opacity: 0; }
+  23% { opacity: 1; }
+  35% { transform: translate(-66%, 20%); opacity: 1; }
+  53%, 100% { transform: translate(0, 0); opacity: 1; }
 }
-
-@keyframes wordmark-arrive {
-  from {
-    transform: translateY(40px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+@keyframes aera-wordmark-in {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  #home .plane-upper,
+  #home .hero-mark,
   #home .plane-lower,
-  #home .hero-wordmark {
-    animation: none;
-  }
+  #home .hero-wordmark { animation: none; transform: none; opacity: 1; }
 }
