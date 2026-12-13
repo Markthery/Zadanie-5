@@ -39,3 +39,93 @@ body.aera-menu-open {overflow:hidden;}
 @media print{#brand-menu,#menu-open{display:none!important;}}
 .aera-menu-tile:hover {text-decoration:none;}
 .aera-menu-result p {margin:8px 0 0;}
+
+/* Индивидуальная пластика каждого раздела */
+#brand-menu .aera-menu-tile:hover .aera-menu-art {
+  transform: none;
+}
+.aera-menu-brand .aera-menu-art {
+  overflow: hidden;
+}
+.aera-menu-brand .menu-orbits,
+.aera-menu-brand:hover .menu-orbits {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: none;
+}
+.aera-menu-brand .menu-orbits ellipse {
+  transform-box: view-box;
+  transform-origin: center;
+}
+.aera-menu-brand .menu-orbits circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.aera-menu-brand .aera-menu-art > g:nth-of-type(2) > path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.aera-menu-color .aera-menu-art circle,
+.aera-menu-color .aera-menu-art > path,
+.aera-menu-type .aera-menu-art text {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.aera-menu-result .aera-menu-art > g {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #brand-menu[open] .aera-menu-brand .menu-orbits ellipse:first-child {
+    animation: aeraOrbitA 7s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-brand .menu-orbits ellipse:nth-child(2) {
+    animation: aeraOrbitB 9s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-brand .menu-orbits circle {
+    animation: aeraOrbitDash 12s linear infinite;
+  }
+  #brand-menu[open] .aera-menu-brand .aera-menu-art > g:nth-of-type(2) > path {
+    animation: aeraMenuGlide 3.8s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-brand:is(:hover,:focus-visible) .aera-menu-art > g:nth-of-type(2) > path {
+    animation: aeraMenuTakeoff 1.15s ease-in-out both;
+  }
+  #brand-menu[open] .aera-menu-color .aera-menu-art circle:first-child {
+    animation: aeraColorLeft 4.2s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-color .aera-menu-art circle:nth-child(2) {
+    animation: aeraColorRight 4.2s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-color .aera-menu-art > path {
+    animation: aeraColorLens 4.2s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-type .aera-menu-art text {
+    animation: aeraTypeStretch 3.6s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-type .aera-menu-art > path {
+    animation: aeraTypeGuides 3.6s linear infinite;
+  }
+  #brand-menu[open] .aera-menu-result .aera-menu-art {
+    animation: aeraTicketFloat 4.8s ease-in-out infinite;
+  }
+  #brand-menu[open] .aera-menu-result:is(:hover,:focus-visible) .aera-menu-art {
+    animation: aeraTicketPunch .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  #brand-menu[open] .aera-menu-result .aera-menu-art > g > path:last-of-type {
+    animation: aeraBarcodeBlink 4.8s ease-in-out infinite;
+  }
+}
+@keyframes aeraOrbitA {0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-38deg)}}
+@keyframes aeraOrbitB {0%,100%{transform:rotate(28deg)}50%{transform:rotate(38deg)}}
+@keyframes aeraOrbitDash {to{stroke-dashoffset:-100}}
+@keyframes aeraMenuGlide {0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-23px)}}
+@keyframes aeraMenuTakeoff {0%{transform:translate(0,0)}35%{transform:translate(-28px,14px)}75%{transform:translate(60px,-38px)}100%{transform:translate(22px,-12px)}}
+@keyframes aeraColorLeft {0%,100%{transform:translateX(0)}50%{transform:translateX(-11px)}}
+@keyframes aeraColorRight {0%,100%{transform:translateX(0)}50%{transform:translateX(11px)}}
+@keyframes aeraColorLens {0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.35);opacity:.7}}
+@keyframes aeraTypeStretch {0%,100%{transform:scale(1)}45%{transform:scale(.91,1.08)}75%{transform:scale(1.05,.94)}}
+@keyframes aeraTypeGuides {to{stroke-dashoffset:-32}}
+@keyframes aeraTicketFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes aeraTicketPunch {0%{transform:translateX(0)}40%{transform:translateX(-12px) rotate(-5deg)}100%{transform:translateX(0) rotate(4deg)}}
+@keyframes aeraBarcodeBlink {0%,70%,100%{opacity:1}78%{opacity:.35}85%{opacity:1}}
