@@ -227,3 +227,18 @@
   flex: 0 1 auto;
   min-width: 0;
 }
+/* Крупный заголовок брифа на телефонах */
+@media (max-width: 520px) {
+  #brief .brief-heading h2 {
+    font-size: clamp(42px, 16vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+  }
+
+  #brief .brief-heading h2 .brief-word {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
