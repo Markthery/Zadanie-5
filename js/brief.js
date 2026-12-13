@@ -10,12 +10,73 @@ if (brief) {
   const nameError = document.getElementById('brief-name-error');
   const sloganError = document.getElementById('brief-slogan-error');
   let editing = null;
+  const ticket = document.getElementById('brief-preview');
+  const barcode = document.getElementById('ticket-barcode');
+  let lastCodeName = null;
+  let previewReady = false;
+  const allowTicketMotion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !brief.classList.contains('brief-motion-paused');
+  function replayTicket(className) {
+    if (!ticket || !allowTicketMotion()) return;
+    ticket.classList.remove(className);
+    void ticket.offsetWidth;
+    ticket.classList.add(className);
+  }
+  // Декоративный штрихкод: устойчивый рисунок для каждого названия, не настоящий билет.
+  function drawBarcode(name) {
+    if (!barcode || lastCodeName === name) return;
+    lastCodeName = name;
+    let seed = 2166136261;
+    for (const char of name) seed = Math.imul(seed ^ char.codePointAt(0), 16777619) >>> 0;
+    const code = seed.toString(16).toUpperCase().padStart(8, '0');
+    barcode.replaceChildren();
+    for (let x = 0; x < 178;) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const width = 1 + ((seed >>> 16) % 4);
+      const bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bar.setAttribute('x', x); bar.setAttribute('y', 0);
+      bar.setAttribute('width', width); bar.setAttribute('height', 38);
+      bar.setAttribute('fill', 'currentColor'); barcode.append(bar);
+      x += width + 1 + ((seed >>> 22) % 3);
+    }
+    const label = document.getElementById('ticket-code-number');
+    if (label) label.textContent = code;
+    if (previewReady && allowTicketMotion()) {
+      barcode.classList.remove('ticket-code-change');
+      void barcode.getBoundingClientRect();
+      barcode.classList.add('ticket-code-change');
+    }
+  }
+  const layouts = [...brief.querySelectorAll('[data-ticket-layout][type=button]')];
+  layouts.forEach(button => button.addEventListener('click', () => {
+    if (!ticket || ticket.dataset.ticketLayout === button.dataset.ticketLayout) return;
+    ticket.dataset.ticketLayout = button.dataset.ticketLayout;
+    layouts.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    replayTicket('ticket-layout-change');
+  }));
+  document.getElementById('ticket-guides-toggle')?.addEventListener('click', event => {
+    if (!ticket) return;
+    const visible = ticket.classList.toggle('ticket-show-grid');
+    event.currentTarget.setAttribute('aria-pressed', String(visible));
+  });
 
   function setText(id, value, animate = false) {
     const el = document.getElementById(id);
     if (!el || el.textContent === value) return;
+    if (animate && previewReady && allowTicketMotion() && el.parentElement) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.ticket-old-text').forEach(old => old.remove());
+      const ghost = document.createElement('span');
+      ghost.className = 'ticket-old-text';
+      ghost.textContent = el.textContent;
+      ghost.setAttribute('aria-hidden', 'true');
+      const style = getComputedStyle(el);
+      Object.assign(ghost.style, {fontSize:style.fontSize,fontWeight:style.fontWeight,lineHeight:style.lineHeight,letterSpacing:style.letterSpacing});
+      parent.append(ghost);
+      ghost.addEventListener('animationend', () => ghost.remove(), {once:true});
+      setTimeout(() => ghost.remove(), 500);
+    }
     el.textContent = value;
-    if (animate) {
+    if (animate && previewReady && allowTicketMotion()) {
       el.classList.remove('brief-changed');
       void el.offsetWidth;
       el.classList.add('brief-changed');
@@ -45,6 +106,7 @@ if (brief) {
     }));
     document.getElementById('brief-reset')?.addEventListener('click', () => {
       updateState({ name: DEFAULT_STATE.name, slogan: DEFAULT_STATE.slogan });
+      replayTicket('ticket-reassemble');
     });
 
     // Состояние обновляется также при сбросе и изменениях в других разделах.
@@ -63,6 +125,8 @@ if (brief) {
       setText('brief-character', state.character);
       setText('brief-preview-name', name, true);
       setText('brief-preview-slogan', slogan, true);
+      drawBarcode(name);
+      previewReady = true;
       options.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.briefSlogan === slogan)));
     });
   }
