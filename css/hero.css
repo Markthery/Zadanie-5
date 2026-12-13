@@ -1,0 +1,128 @@
+/* Первый экран AERA — адаптация дизайна Насти для общего проекта. */
+#home.brand-hero {
+  display: block;
+  padding: 24px 0 0;
+  min-height: 100svh;
+  background: var(--brand-blue);
+  color: var(--brand-white);
+}
+#home .hero-meta, #home .hero-name, #home .hero-foot {
+  margin-inline: 5%;
+}
+#home .hero-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#home .hero-name {
+  margin-block: 36px 24px;
+  font: 900 clamp(54px, 18.5vw, 350px)/.95 var(--font-main);
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+#home .hero-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: linear-gradient(170deg, #103281, #2358c7 48%, #6aa8e6);
+}
+#home .hero-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#home .hero-clouds i {
+  position: absolute;
+  left: 0;
+  width: 85%;
+  height: 65%;
+  background: url('./aera-clouds.webp') center / 100% 100% no-repeat;
+  animation: aera-cloud-pass 24s linear infinite;
+  opacity: .8;
+}
+#home .hero-clouds i:nth-child(1) { top: -7%; width: 105%; animation-delay: -13s; animation-duration: 31s; opacity: .82; }
+#home .hero-clouds i:nth-child(2) { top: 38%; width: 90%; animation-delay: -7s; animation-duration: 22s; }
+#home .hero-clouds i:nth-child(3) { top: 66%; width: 115%; animation-delay: -20s; animation-duration: 38s; opacity: .52; }
+#home .hero-clouds-front { z-index: 2; opacity: .88; mask-image: linear-gradient(transparent, #000 45%); }
+#home .hero-clouds-front i:first-child { top: 48%; width: 115%; height: 58%; animation-duration: 19s; animation-delay: -8s; opacity: .91; }
+@keyframes aera-cloud-pass {
+  from { transform: translateX(125%); }
+  to { transform: translateX(-130%); }
+}
+#home .hero-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.8vw, 34px);
+  padding: 0 6%;
+  pointer-events: none;
+}
+#home .hero-mark { width: clamp(60px, 15vw, 190px); height: auto; flex: none; }
+#home .hero-wordmark {
+  min-width: 0;
+  font-size: clamp(32px, 8.2vw, 124px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .015em;
+  overflow-wrap: anywhere;
+}
+#home .hero-flight {
+  position: absolute;
+  z-index: 4;
+  right: 5%;
+  bottom: 5%;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-shadow: 0 1px 5px #103281;
+}
+#home .hero-foot {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 35px 48px;
+}
+#home .hero-slogan {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4vw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+#home .hero-description { margin: 0; }
+#home .hero-link {
+  display: inline-block;
+  flex-shrink: 0;
+  background: white;
+  color: var(--brand-blue);
+  padding: 14px 20px;
+  text-decoration: none;
+  font-weight: 700;
+}
+#home .hero-link:hover { text-decoration: underline; }
+#home .hero-link:focus-visible { outline-color: white; }
+@media (max-width: 700px) {
+  #home .hero-meta { font-size: 10px; }
+  #home .hero-name { font-size: 21vw; }
+  #home .hero-foot { flex-direction: column; align-items: stretch; }
+  #home .hero-link { text-align: center; }
+  #home .hero-clouds i { min-width: 150%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-clouds i { animation: none; transform: translateX(10%); }
+  #home .hero-clouds i:nth-child(2) { transform: translateX(-30%); }
+  #home .hero-clouds i:nth-child(3) { transform: translateX(30%); }
+}
+@media print { #home.brand-hero { display: none; } }
