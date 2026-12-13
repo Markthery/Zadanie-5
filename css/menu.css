@@ -24,9 +24,9 @@ body.aera-menu-open {overflow:hidden;}
 .aera-menu-art {width:100%;max-height:130px;transition:transform .5s cubic-bezier(.2,.8,.2,1);}
 .aera-menu-brand .aera-menu-art {max-height:240px;}
 .aera-menu-result .aera-menu-art {max-height:105px;}
-.aera-menu-tile:hover .aera-menu-art {transform:translate(4px,-5px) rotate(-3deg);}
-.aera-menu-brand .menu-orbits {transform-origin:center;transform-box:fill-box;transition:transform .8s;}
-.aera-menu-brand:hover .menu-orbits {transform:rotate(15deg);}
+
+
+
 .aera-menu-bottom {font-size:11px;letter-spacing:.1em;flex-wrap:wrap;}
 #brand-menu[open] .aera-menu-tile {animation:aera-menu-in .55s cubic-bezier(.2,.8,.2,1) both;}
 #brand-menu[open] .aera-menu-tile:nth-child(2){animation-delay:.06s;}
@@ -40,92 +40,104 @@ body.aera-menu-open {overflow:hidden;}
 .aera-menu-tile:hover {text-decoration:none;}
 .aera-menu-result p {margin:8px 0 0;}
 
-/* Индивидуальная пластика каждого раздела */
-#brand-menu .aera-menu-tile:hover .aera-menu-art {
-  transform: none;
+
+/* Закреплённая шапка: действует только на общую шапку сайта. */
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 14px 5%;
 }
-.aera-menu-brand .aera-menu-art {
-  overflow: hidden;
+main > section[id] { scroll-margin-top: 85px; }
+@media (max-width:650px) {
+  body > header { flex-direction: row; align-items: center; gap: 12px; padding: 10px 5%; }
+  main > section[id] { scroll-margin-top: 74px; }
 }
-.aera-menu-brand .menu-orbits,
-.aera-menu-brand:hover .menu-orbits {
+@media print { body > header { position: static; backdrop-filter: none; } }
+
+/* Орбиты вращаются вокруг центра самого знака. */
+.aera-menu-brand .aera-menu-art { overflow: hidden; }
+.menu-orbit-a, .menu-orbit-b, .menu-aircraft {
   transform-box: view-box;
   transform-origin: center;
-  transform: none;
 }
-.aera-menu-brand .menu-orbits ellipse {
-  transform-box: view-box;
-  transform-origin: center;
-}
-.aera-menu-brand .menu-orbits circle {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.aera-menu-brand .aera-menu-art > g:nth-of-type(2) > path {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.aera-menu-color .aera-menu-art circle,
-.aera-menu-color .aera-menu-art > path,
-.aera-menu-type .aera-menu-art text {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.aera-menu-result .aera-menu-art > g {
-  transform-box: fill-box;
-  transform-origin: center;
-}
+.menu-orbit-a { transform: rotate(-28deg); }
+.menu-orbit-b { transform: rotate(28deg); }
+.menu-orbits { transition: opacity .25s ease; }
+.aera-menu-brand:is(:hover,:focus-visible) .menu-orbits { opacity: 1; }
+
+/* Два круга и их реальное пересечение через SVG clipPath. */
+.menu-color-left, .menu-color-right { transform-box: view-box; }
+
+/* Буквы меняют гарнитуру, толщину и характер движения независимо. */
+.menu-type-a, .menu-type-b { transform-box: view-box; }
+.menu-type-a { transform-origin: 65px 107px; }
+.menu-type-b { transform-origin: 177px 107px; }
+
 @media (prefers-reduced-motion: no-preference) {
-  #brand-menu[open] .aera-menu-brand .menu-orbits ellipse:first-child {
-    animation: aeraOrbitA 7s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-brand .menu-orbits ellipse:nth-child(2) {
-    animation: aeraOrbitB 9s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-brand .menu-orbits circle {
-    animation: aeraOrbitDash 12s linear infinite;
-  }
-  #brand-menu[open] .aera-menu-brand .aera-menu-art > g:nth-of-type(2) > path {
-    animation: aeraMenuGlide 3.8s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-brand:is(:hover,:focus-visible) .aera-menu-art > g:nth-of-type(2) > path {
-    animation: aeraMenuTakeoff 1.15s ease-in-out both;
-  }
-  #brand-menu[open] .aera-menu-color .aera-menu-art circle:first-child {
-    animation: aeraColorLeft 4.2s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-color .aera-menu-art circle:nth-child(2) {
-    animation: aeraColorRight 4.2s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-color .aera-menu-art > path {
-    animation: aeraColorLens 4.2s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-type .aera-menu-art text {
-    animation: aeraTypeStretch 3.6s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-type .aera-menu-art > path {
-    animation: aeraTypeGuides 3.6s linear infinite;
-  }
-  #brand-menu[open] .aera-menu-result .aera-menu-art {
-    animation: aeraTicketFloat 4.8s ease-in-out infinite;
-  }
-  #brand-menu[open] .aera-menu-result:is(:hover,:focus-visible) .aera-menu-art {
-    animation: aeraTicketPunch .8s cubic-bezier(.2,.8,.2,1) both;
-  }
-  #brand-menu[open] .aera-menu-result .aera-menu-art > g > path:last-of-type {
-    animation: aeraBarcodeBlink 4.8s ease-in-out infinite;
-  }
+  #brand-menu[open] .menu-orbit-a { animation: aeraOrbitA3 6s linear infinite; }
+  #brand-menu[open] .menu-orbit-b { animation: aeraOrbitB3 8s linear infinite; }
+  #brand-menu[open] .menu-orbit-dash { animation: aeraOrbitDash 4s linear infinite; }
+  #brand-menu[open] .menu-aircraft { animation: aeraPlaneBank 3.2s ease-in-out infinite; }
+  #brand-menu[open] .menu-color-left { animation: aeraColorLeft3 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  #brand-menu[open] .menu-color-right { animation: aeraColorRight3 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  #brand-menu[open] .menu-type-a { animation: aeraTypeA3 4s ease-in-out infinite; }
+  #brand-menu[open] .menu-type-b { animation: aeraTypeB3 4s ease-in-out infinite; }
+  #brand-menu[open] .menu-type-guides { animation: aeraTypeGuides 2s linear infinite; }
+  #brand-menu[open] .aera-menu-result .aera-menu-art { animation: aeraTicketFloat 4.8s ease-in-out infinite; }
+  #brand-menu[open] .aera-menu-result:is(:hover,:focus-visible) .aera-menu-art { animation: aeraTicketPunch .8s cubic-bezier(.2,.8,.2,1) both; }
+  #brand-menu[open] .aera-menu-result .aera-menu-art > g > path:last-of-type { animation: aeraBarcodeBlink 4.8s ease-in-out infinite; }
 }
-@keyframes aeraOrbitA {0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-38deg)}}
-@keyframes aeraOrbitB {0%,100%{transform:rotate(28deg)}50%{transform:rotate(38deg)}}
-@keyframes aeraOrbitDash {to{stroke-dashoffset:-100}}
-@keyframes aeraMenuGlide {0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-23px)}}
-@keyframes aeraMenuTakeoff {0%{transform:translate(0,0)}35%{transform:translate(-28px,14px)}75%{transform:translate(60px,-38px)}100%{transform:translate(22px,-12px)}}
-@keyframes aeraColorLeft {0%,100%{transform:translateX(0)}50%{transform:translateX(-11px)}}
-@keyframes aeraColorRight {0%,100%{transform:translateX(0)}50%{transform:translateX(11px)}}
-@keyframes aeraColorLens {0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.35);opacity:.7}}
-@keyframes aeraTypeStretch {0%,100%{transform:scale(1)}45%{transform:scale(.91,1.08)}75%{transform:scale(1.05,.94)}}
+@keyframes aeraOrbitA3 { from {transform:rotate(-28deg)} to {transform:rotate(332deg)} }
+@keyframes aeraOrbitB3 { from {transform:rotate(28deg)} to {transform:rotate(-332deg)} }
+@keyframes aeraOrbitDash { to {stroke-dashoffset:-100} }
+@keyframes aeraPlaneBank {
+  0%,100% {transform:translate(-5px,4px) rotate(-5deg)}
+  50% {transform:translate(5px,-4px) rotate(5deg)}
+}
+@keyframes aeraColorLeft3 {
+  0%,100% {transform:translateX(0)}
+  25% {transform:translate(45px,-12px)}
+  50% {transform:translateX(90px)}
+  75% {transform:translate(45px,12px)}
+}
+@keyframes aeraColorRight3 {
+  0%,100% {transform:translateX(0)}
+  25% {transform:translate(-45px,12px)}
+  50% {transform:translateX(-90px)}
+  75% {transform:translate(-45px,-12px)}
+}
+@keyframes aeraTypeA3 {
+  0%,100% {font-family:var(--font-main);font-weight:900;transform:scale(1,1)}
+  20% {font-family:var(--font-main);font-weight:400;transform:translateY(-13px) scale(.80,1.14) rotate(-8deg)}
+  40% {font-family:var(--font-accent);font-weight:700;transform:scale(1.02,.76)}
+  65% {font-family:var(--font-accent);font-weight:900;transform:translateY(-6px) scale(.85,1.08) rotate(5deg)}
+  85% {font-family:var(--font-main);font-weight:700;transform:scale(1.13,.91)}
+}
+@keyframes aeraTypeB3 {
+  0%,100% {font-family:var(--font-accent);font-weight:400;transform:scale(1,1)}
+  20% {font-family:var(--font-accent);font-weight:900;transform:scale(1.10,.85) rotate(8deg)}
+  40% {font-family:var(--font-main);font-weight:400;transform:translateY(-20px) scale(.86,1.24) rotate(-6deg)}
+  65% {font-family:var(--font-main);font-weight:900;transform:scale(1.13,1.05)}
+  85% {font-family:var(--font-accent);font-weight:700;transform:translateY(-12px) scale(.90,.92)}
+}
 @keyframes aeraTypeGuides {to{stroke-dashoffset:-32}}
 @keyframes aeraTicketFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes aeraTicketPunch {0%{transform:translateX(0)}40%{transform:translateX(-12px) rotate(-5deg)}100%{transform:translateX(0) rotate(4deg)}}
 @keyframes aeraBarcodeBlink {0%,70%,100%{opacity:1}78%{opacity:.35}85%{opacity:1}}
+@media (prefers-reduced-motion: reduce) { .menu-orbits {transition:none;} }
+
+/* На широком экране помещаем всю навигацию в высоту окна.
+   На низких экранах сохраняется обычная вертикальная прокрутка. */
+@media (min-width: 601px) and (min-height: 700px) {
+  .aera-menu-inner {height:100%; min-height:0; padding:24px clamp(20px,3vw,40px); gap:12px;}
+  .aera-menu-grid {min-height:0; grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;}
+  .aera-menu-tile {padding:clamp(14px,2vw,24px); gap:8px;}
+  .aera-menu-color .aera-menu-art,.aera-menu-type .aera-menu-art {max-height:clamp(75px,13vh,125px); min-height:0; flex-shrink:1;}
+  .aera-menu-brand .aera-menu-art {max-height:clamp(200px,33vh,310px); min-height:0; flex-shrink:1;}
+  .aera-menu-result .aera-menu-art {max-height:80px;}
+  .aera-menu-result p {margin:4px 0 0;}
+}
