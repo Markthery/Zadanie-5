@@ -125,18 +125,37 @@ if (brief) {
       letter.style.setProperty('--letter-fill', fill.toFixed(3));
     });
     if (stopped) return;
+    // У каждого указателя собственный маршрут, не связанный с буквами.
+    // Координаты нормализованы: маршруты адаптируются к ширине заголовка.
     const origin = copy.getBoundingClientRect();
+    const textArea = copy.querySelector('h2').getBoundingClientRect();
+    const routes = [
+      [[.12,.28],[.48,.10],[.72,.35],[.35,.49],[.08,.22],
+       [.44,.56],[.74,.22],[.56,.42],[.22,.16]],
+      [[.84,.77],[.60,.91],[.24,.68],[.58,.78],[.91,.54],
+       [.75,.88],[.38,.73],[.82,.64],[.92,.81]]
+    ];
+    // Плавная интерполяция Catmull–Rom между точками маршрута.
+    function sampleRoute(points, t, axis) {
+      const position = clamp(t) * (points.length - 1);
+      const i = Math.min(points.length - 2, Math.floor(position));
+      const u = position - i;
+      const a = points[Math.max(0, i - 1)][axis];
+      const b = points[i][axis];
+      const c = points[i + 1][axis];
+      const d = points[Math.min(points.length - 1, i + 2)][axis];
+      return clamp(.5 * ((2*b) + (-a+c)*u +
+        (2*a-5*b+4*c-d)*u*u + (-a+3*b-3*c+d)*u*u*u));
+    }
     cursors.forEach((cursor, index) => {
-      const cursorProgress = index === 0 ? progress : clamp(progress * .83 + .15);
-      const position = cursorProgress * (letters.length - 1);
-      const n = Math.floor(position);
-      const a = letters[n].getBoundingClientRect();
-      const b = letters[Math.min(n + 1, letters.length - 1)].getBoundingClientRect();
-      const mix = position - n;
-      const x = a.left + a.width * .55 + (b.left + b.width * .55 - a.left - a.width * .55) * mix - origin.left;
-      const y = a.top + (b.top - a.top) * mix - origin.top + a.height * (index === 0 ? .8 : .25);
-      cursor.style.setProperty('--cursor-x', `${Math.max(0, Math.min(origin.width - cursor.offsetWidth, x))}px`);
-      cursor.style.setProperty('--cursor-y', `${Math.max(0, y)}px`);
+      const route = routes[index % routes.length];
+      const t = index === 0 ? progress : clamp(progress + .035 * Math.sin(progress * Math.PI * 2));
+      const width = Math.max(0, origin.width - cursor.offsetWidth);
+      const height = Math.max(0, textArea.height - cursor.offsetHeight - 12);
+      const x = width * sampleRoute(route, t, 0);
+      const y = textArea.top - origin.top + 12 + height * sampleRoute(route, t, 1);
+      cursor.style.setProperty('--cursor-x', `${x}px`);
+      cursor.style.setProperty('--cursor-y', `${y}px`);
     });
   }
   function requestBriefScrollUpdate() {
