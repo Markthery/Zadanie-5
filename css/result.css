@@ -1,0 +1,259 @@
+
+/* AERA — применение и итог */
+/* Автор раздела: Крылова К. А. */
+
+#result {
+  background: #ffffff;
+  color: #2348eb;
+}
+
+.result-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#result > p {
+  font-size: 18px;
+}
+
+/* Выбор композиции */
+
+.result-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 36px 0;
+}
+
+.result-controls button {
+  background: transparent;
+  color: #2348eb;
+  border: 1px solid #2348eb;
+  padding: 14px 22px;
+  cursor: pointer;
+}
+
+.result-controls button[aria-pressed="true"] {
+  background: #2348eb;
+  color: #ffffff;
+}
+
+.result-controls button:focus-visible {
+  outline: 3px solid #2348eb;
+  outline-offset: 4px;
+}
+
+/* Два макета */
+
+.brand-mockups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 40px 0 70px;
+}
+
+.brand-mockups article {
+  min-width: 0;
+}
+
+.brand-mockups h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.brand-mockup {
+  background: var(--mockup-bg, #ffffff);
+  color: var(--mockup-ink, #2348eb);
+  border: 1px solid #2348eb33;
+  padding: 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--mockup-font, 'Onest', Arial, sans-serif);
+}
+
+.brand-mockup::before {
+  content: "";
+  display: block;
+  width: 30%;
+  height: 8px;
+  background: var(--mockup-accent, #2348eb);
+}
+
+.brand-poster {
+  aspect-ratio: 3 / 4;
+}
+
+.brand-social {
+  aspect-ratio: 1 / 1;
+}
+
+.mockup-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.mockup-name {
+  display: block;
+  font-size: clamp(
+    22px,
+    var(--mockup-size, 48px),
+    80px
+  );
+  font-weight: var(--mockup-weight, 700);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+.mockup-slogan {
+  font-size: clamp(16px, 2vw, 24px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Альтернативная композиция */
+
+.brand-mockup.layout-center {
+  text-align: center;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.brand-mockup.layout-center::before {
+  width: 50%;
+}
+
+/* Итоговый брендбук */
+
+.brand-summary {
+  border-top: 2px solid #2348eb;
+  padding-top: 32px;
+  margin-top: 60px;
+}
+
+.brand-summary h3 {
+  font-size: clamp(28px, 4vw, 52px);
+}
+
+.brand-summary dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 24px;
+}
+
+.brand-summary dt,
+.brand-summary dd {
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px solid #2348eb33;
+  overflow-wrap: anywhere;
+}
+
+.brand-summary dt {
+  font-weight: 700;
+}
+
+/* Печать и PDF */
+
+.result-actions {
+  margin-top: 48px;
+}
+
+.result-actions button {
+  background: #2348eb;
+  color: white;
+  padding: 16px 28px;
+}
+
+.result-actions p {
+  font-size: 14px;
+}
+
+/* Телефоны */
+
+@media (max-width: 650px) {
+  .brand-mockups {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .brand-summary dl {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-summary dt {
+    padding-bottom: 4px;
+    border-bottom: none;
+  }
+
+  .brand-summary dd {
+    padding-top: 0;
+  }
+
+  .result-controls button {
+    flex: 1;
+  }
+}
+
+/* Печатная версия брендбука */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  header,
+  #home,
+  #brief,
+  #color,
+  #type,
+  footer,
+  .result-controls,
+  .result-actions {
+    display: none !important;
+  }
+
+  #result {
+    display: block !important;
+    padding: 0;
+    border: 0;
+  }
+
+  .brand-mockups {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .brand-mockup {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+
+  .brand-mockups article,
+  .brand-summary {
+    break-inside: avoid;
+  }
+
+  .brand-mockup .mockup-name {
+    font-size: clamp(20px, 4vw, 42px);
+  }
+
+  .brand-summary {
+    margin-top: 24px;
+  }
+
+  .brand-summary dt,
+  .brand-summary dd {
+    padding: 8px 0;
+  }
+}
