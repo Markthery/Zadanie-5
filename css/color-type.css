@@ -1,0 +1,25 @@
+/* Только разделы цвета и типографики. */
+#aera-palettes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,40px);margin:40px 0}
+#aera-palettes .aera-palette{background:transparent;color:inherit;text-align:left;padding:0 0 12px;border:0;border-bottom:2px solid transparent;min-width:0}
+#aera-palettes .aera-palette[aria-pressed=true]{border-bottom-color:currentColor}
+#aera-palettes .aera-palette>span:first-child{display:block;font-size:clamp(14px,2vw,24px);margin-bottom:10px}
+.aera-swatches{display:flex;height:clamp(55px,10vw,140px);box-shadow:inset 0 0 0 1px #2348eb33;overflow:hidden}
+.aera-swatches i{flex:1;transition:flex .35s;outline:1px solid #2348eb22;outline-offset:-1px}
+.aera-swatches i:first-child{flex:2}.aera-palette:hover .aera-swatches i:first-child{flex:3}
+#aera-color-preview,.aera-type-preview{margin-inline:-5.555556%;width:111.111112%;padding:clamp(24px,6vw,90px);min-height:65vh;transition:background-color .45s,color .45s}
+#aera-color-preview{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:24px}
+#aera-color-preview h3{font-size:clamp(42px,8vw,125px);line-height:.95;letter-spacing:-.065em;margin:0;overflow-wrap:anywhere}
+#aera-color-preview svg{width:80%;justify-self:center;max-height:300px;animation:aera-float 6s ease-in-out infinite}
+.aera-color-codes{grid-column:1/-1;font-size:12px;overflow-wrap:anywhere;align-self:end}
+#aera-color-next:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.aera-type-specimen{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid currentColor;margin:40px 0;padding-bottom:24px}
+.aera-type-specimen strong{font-size:clamp(100px,24vw,320px);line-height:.8;letter-spacing:-.08em}
+.aera-type-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:40px 0}
+.aera-type-controls label{display:flex;flex-direction:column;gap:10px;font-weight:600;min-width:0}
+.aera-type-controls input:not([type=range]),.aera-type-controls select{background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;padding:12px 0;border-radius:0;width:100%}
+.aera-type-controls input[type=range]{width:100%;accent-color:var(--brand-blue)}
+.aera-type-preview{display:flex;align-items:center;overflow-wrap:anywhere;word-break:break-word;line-height:1.15;transition:font-size .18s,background-color .45s,color .45s}
+@keyframes aera-float{50%{transform:translate(8px,-12px)}}
+@media(max-width:650px){#aera-palettes{gap:10px}#aera-color-preview{grid-template-columns:1fr}#aera-color-preview svg{max-height:140px}.aera-type-controls{grid-template-columns:1fr}.aera-type-specimen{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#color *,#type *{animation:none!important;transition:none!important}}
+@media print{#color,#type{display:none!important}}
