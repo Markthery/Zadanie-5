@@ -37,23 +37,28 @@
   overflow: hidden;
   pointer-events: none;
 }
+/* Две одинаковые текстуры на дорожке шириной в три экрана.
+   Смещение на половину дорожки точно равно шагу повторения. */
 #home .hero-clouds i {
   position: absolute;
   left: 0;
-  width: 85%;
+  width: 300%;
   height: 65%;
-  background: url('./aera-clouds.webp') center / 100% 100% no-repeat;
+  background-image: url('./aera-clouds.webp'), url('./aera-clouds.webp');
+  background-size: 30% 100%, 30% 100%;
+  background-position: left top, 71.4285714286% top;
+  background-repeat: no-repeat;
   animation: aera-cloud-pass 24s linear infinite;
   opacity: .8;
 }
-#home .hero-clouds i:nth-child(1) { top: -7%; width: 105%; animation-delay: -13s; animation-duration: 31s; opacity: .82; }
-#home .hero-clouds i:nth-child(2) { top: 38%; width: 90%; animation-delay: -7s; animation-duration: 22s; }
-#home .hero-clouds i:nth-child(3) { top: 66%; width: 115%; animation-delay: -20s; animation-duration: 38s; opacity: .52; }
+#home .hero-clouds i:nth-child(1) { top: -7%; animation-delay: -3.1s; animation-duration: 31s; opacity: .82; }
+#home .hero-clouds i:nth-child(2) { top: 38%; animation-delay: -7.7s; animation-duration: 22s; }
+#home .hero-clouds i:nth-child(3) { top: 66%; animation-delay: -22.8s; animation-duration: 38s; opacity: .52; }
 #home .hero-clouds-front { z-index: 2; opacity: .88; mask-image: linear-gradient(transparent, #000 45%); }
-#home .hero-clouds-front i:first-child { top: 48%; width: 115%; height: 58%; animation-duration: 19s; animation-delay: -8s; opacity: .91; }
+#home .hero-clouds-front i:first-child { top: 48%; height: 58%; animation-duration: 19s; animation-delay: -16.15s; opacity: .91; }
 @keyframes aera-cloud-pass {
-  from { transform: translateX(125%); }
-  to { transform: translateX(-130%); }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 #home .hero-logo {
   position: absolute;
@@ -118,12 +123,13 @@
   #home .hero-name { font-size: 21vw; }
   #home .hero-foot { flex-direction: column; align-items: stretch; }
   #home .hero-link { text-align: center; }
-  #home .hero-clouds i { min-width: 150%; }
+  #home .hero-clouds i { background-size: 30% 100%, 30% 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #home .hero-clouds i { animation: none; transform: translateX(10%); }
-  #home .hero-clouds i:nth-child(2) { transform: translateX(-30%); }
-  #home .hero-clouds i:nth-child(3) { transform: translateX(30%); }
+  #home .hero-clouds i { animation: none; transform: translateX(-5%); }
+  #home .hero-clouds i:nth-child(2) { transform: translateX(-17.5%); }
+  #home .hero-clouds i:nth-child(3) { transform: translateX(-30%); }
+  #home .hero-clouds-front i:first-child { transform: translateX(-42.5%); }
 }
 @media print { #home.brand-hero { display: none; } }
 
