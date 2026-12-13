@@ -29,27 +29,48 @@
       <a class="aera-menu-tile aera-menu-brand" href="#brief">
         <div class="aera-menu-meta"><span>01 / BRAND</span><span aria-hidden="true">↗</span></div>
         <strong>Движение<br>без границ.</strong>
-        <svg class="aera-menu-art" viewBox="-15 -25 330 230" aria-hidden="true">
-          <g class="menu-orbits" stroke="currentColor" fill="none" opacity=".55">
-            <ellipse cx="150" cy="90" rx="130" ry="45" transform="rotate(-28 150 90)"/>
-            <ellipse cx="150" cy="90" rx="130" ry="45" transform="rotate(28 150 90)"/>
-            <circle cx="150" cy="90" r="68" stroke-dasharray="3 7"/>
+        <svg class="aera-menu-art" viewBox="-10 -65 320 310" aria-hidden="true">
+          <g class="menu-orbits" stroke="currentColor" fill="none" opacity=".65">
+            <g class="menu-orbit-a">
+              <ellipse cx="150" cy="90" rx="130" ry="45"/>
+              <circle cx="280" cy="90" r="4" fill="currentColor" stroke="none"/>
+            </g>
+            <g class="menu-orbit-b">
+              <ellipse cx="150" cy="90" rx="116" ry="52"/>
+              <circle cx="34" cy="90" r="3" fill="currentColor" stroke="none"/>
+            </g>
+            <circle class="menu-orbit-dash" cx="150" cy="90" r="82" stroke-dasharray="3 7"/>
           </g>
-          <g fill="currentColor" transform="translate(73 52) scale(.19) translate(-370 -330)">
+          <g class="menu-aircraft"><g fill="currentColor" transform="translate(73 52) scale(.19) translate(-370 -330)">
             <path d="M378 654 C430 611 490 588 589 557 C546 557 499 565 463 576 C436 531 408 489 378 465 C441 450 477 470 518 501 C571 542 628 562 742 504 C668 428 593 368 510 342 C618 323 708 361 870 436 C925 462 960 441 1040 411 C1091 391 1132 388 1162 405 C1199 428 1154 450 1083 462 C925 483 804 520 688 549 C554 581 460 603 378 654 Z"/>
             <path d="M1090 480 C987 493 882 518 798 548 C781 554 771 570 749 597 C708 651 655 691 601 714 C704 725 797 645 893 570 C966 515 1022 497 1090 480 Z"/>
-          </g>
+          </g></g>
         </svg>
         <span>О бренде</span>
       </a>
       <a class="aera-menu-tile aera-menu-color" href="#color">
         <div class="aera-menu-meta"><span>02 / COLOR</span><span aria-hidden="true">↗</span></div>
-        <svg class="aera-menu-art" viewBox="0 0 200 110" aria-hidden="true"><circle cx="68" cy="55" r="48" fill="#2348eb"/><circle cx="132" cy="55" r="48" fill="white"/><path d="M100 19 A48 48 0 0 1 100 91 A48 48 0 0 1 100 19" fill="#10245e"/></svg>
+        <svg class="aera-menu-art" viewBox="0 0 240 130" aria-hidden="true">
+          <defs>
+            <clipPath id="menu-color-intersection" clipPathUnits="userSpaceOnUse">
+              <circle class="menu-color-left" cx="75" cy="65" r="49"/>
+            </clipPath>
+          </defs>
+          <circle class="menu-color-left" cx="75" cy="65" r="49" fill="#2348eb"/>
+          <circle class="menu-color-right" cx="165" cy="65" r="49" fill="white"/>
+          <g clip-path="url(#menu-color-intersection)">
+            <circle class="menu-color-right" cx="165" cy="65" r="49" fill="#10245e"/>
+          </g>
+        </svg>
         <strong>Цвет.</strong>
       </a>
       <a class="aera-menu-tile aera-menu-type" href="#type">
         <div class="aera-menu-meta"><span>03 / TYPE</span><span aria-hidden="true">↗</span></div>
-        <svg class="aera-menu-art" viewBox="0 0 200 110" aria-hidden="true"><path d="M0 25H200M0 91H200" stroke="white" stroke-dasharray="3 5" opacity=".4"/><text x="8" y="89" font-family="Onest,Arial,sans-serif" font-size="105" font-weight="700" fill="white">Аа</text></svg>
+        <svg class="aera-menu-art" viewBox="0 0 240 142" aria-hidden="true">
+          <path class="menu-type-guides" d="M0 26H240M0 112H240" stroke="white" stroke-dasharray="3 5" opacity=".4"/>
+          <text class="menu-type-a" x="65" y="107" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-size="84" font-weight="900" fill="white">А</text>
+          <text class="menu-type-b" x="177" y="107" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="84" font-weight="400" fill="white">а</text>
+        </svg>
         <strong>Типографика.</strong>
       </a>
       <a class="aera-menu-tile aera-menu-result" href="#result">
