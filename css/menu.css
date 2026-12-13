@@ -58,14 +58,10 @@ main > section[id] { scroll-margin-top: 85px; }
 }
 @media print { body > header { position: static; backdrop-filter: none; } }
 
-/* Орбиты вращаются вокруг центра самого знака. */
+/* Неподвижные орбиты, движение только вдоль линий. */
 .aera-menu-brand .aera-menu-art { overflow: hidden; }
-.menu-orbit-a, .menu-orbit-b, .menu-aircraft {
-  transform-box: view-box;
-  transform-origin: center;
-}
-.menu-orbit-a { transform: rotate(-28deg); }
-.menu-orbit-b { transform: rotate(28deg); }
+.menu-orbit-dot-a { transform: translate(130px,0); }
+.menu-orbit-dot-b { transform: translate(-116px,0); }
 .menu-orbits { transition: opacity .25s ease; }
 .aera-menu-brand:is(:hover,:focus-visible) .menu-orbits { opacity: 1; }
 
@@ -78,10 +74,9 @@ main > section[id] { scroll-margin-top: 85px; }
 .menu-type-b { transform-origin: 177px 107px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  #brand-menu[open] .menu-orbit-a { animation: aeraOrbitA3 6s linear infinite; }
-  #brand-menu[open] .menu-orbit-b { animation: aeraOrbitB3 8s linear infinite; }
+  #brand-menu[open] .menu-orbit-dot-a { animation: aeraOrbitDotA4 3.8s linear infinite; }
+  #brand-menu[open] .menu-orbit-dot-b { animation: aeraOrbitDotB4 5.2s linear infinite; }
   #brand-menu[open] .menu-orbit-dash { animation: aeraOrbitDash 4s linear infinite; }
-  #brand-menu[open] .menu-aircraft { animation: aeraPlaneBank 3.2s ease-in-out infinite; }
   #brand-menu[open] .menu-color-left { animation: aeraColorLeft3 2.8s cubic-bezier(.65,0,.35,1) infinite; }
   #brand-menu[open] .menu-color-right { animation: aeraColorRight3 2.8s cubic-bezier(.65,0,.35,1) infinite; }
   #brand-menu[open] .menu-type-a { animation: aeraTypeA3 4s ease-in-out infinite; }
@@ -91,24 +86,72 @@ main > section[id] { scroll-margin-top: 85px; }
   #brand-menu[open] .aera-menu-result:is(:hover,:focus-visible) .aera-menu-art { animation: aeraTicketPunch .8s cubic-bezier(.2,.8,.2,1) both; }
   #brand-menu[open] .aera-menu-result .aera-menu-art > g > path:last-of-type { animation: aeraBarcodeBlink 4.8s ease-in-out infinite; }
 }
-@keyframes aeraOrbitA3 { from {transform:rotate(-28deg)} to {transform:rotate(332deg)} }
-@keyframes aeraOrbitB3 { from {transform:rotate(28deg)} to {transform:rotate(-332deg)} }
-@keyframes aeraOrbitDash { to {stroke-dashoffset:-100} }
-@keyframes aeraPlaneBank {
-  0%,100% {transform:translate(-5px,4px) rotate(-5deg)}
-  50% {transform:translate(5px,-4px) rotate(5deg)}
+@keyframes aeraOrbitDotA4 {
+  0.00000% {transform:translate(130.000px,0.000px)}
+  4.16667% {transform:translate(125.570px,11.647px)}
+  8.33333% {transform:translate(112.583px,22.500px)}
+  12.50000% {transform:translate(91.924px,31.820px)}
+  16.66667% {transform:translate(65.000px,38.971px)}
+  20.83333% {transform:translate(33.646px,43.467px)}
+  25.00000% {transform:translate(0.000px,45.000px)}
+  29.16667% {transform:translate(-33.646px,43.467px)}
+  33.33333% {transform:translate(-65.000px,38.971px)}
+  37.50000% {transform:translate(-91.924px,31.820px)}
+  41.66667% {transform:translate(-112.583px,22.500px)}
+  45.83333% {transform:translate(-125.570px,11.647px)}
+  50.00000% {transform:translate(-130.000px,0.000px)}
+  54.16667% {transform:translate(-125.570px,-11.647px)}
+  58.33333% {transform:translate(-112.583px,-22.500px)}
+  62.50000% {transform:translate(-91.924px,-31.820px)}
+  66.66667% {transform:translate(-65.000px,-38.971px)}
+  70.83333% {transform:translate(-33.646px,-43.467px)}
+  75.00000% {transform:translate(-0.000px,-45.000px)}
+  79.16667% {transform:translate(33.646px,-43.467px)}
+  83.33333% {transform:translate(65.000px,-38.971px)}
+  87.50000% {transform:translate(91.924px,-31.820px)}
+  91.66667% {transform:translate(112.583px,-22.500px)}
+  95.83333% {transform:translate(125.570px,-11.647px)}
+  100.00000% {transform:translate(130.000px,-0.000px)}
 }
+@keyframes aeraOrbitDotB4 {
+  0.00000% {transform:translate(-116.000px,0.000px)}
+  4.16667% {transform:translate(-112.047px,13.459px)}
+  8.33333% {transform:translate(-100.459px,26.000px)}
+  12.50000% {transform:translate(-82.024px,36.770px)}
+  16.66667% {transform:translate(-58.000px,45.033px)}
+  20.83333% {transform:translate(-30.023px,50.228px)}
+  25.00000% {transform:translate(0.000px,52.000px)}
+  29.16667% {transform:translate(30.023px,50.228px)}
+  33.33333% {transform:translate(58.000px,45.033px)}
+  37.50000% {transform:translate(82.024px,36.770px)}
+  41.66667% {transform:translate(100.459px,26.000px)}
+  45.83333% {transform:translate(112.047px,13.459px)}
+  50.00000% {transform:translate(116.000px,0.000px)}
+  54.16667% {transform:translate(112.047px,-13.459px)}
+  58.33333% {transform:translate(100.459px,-26.000px)}
+  62.50000% {transform:translate(82.024px,-36.770px)}
+  66.66667% {transform:translate(58.000px,-45.033px)}
+  70.83333% {transform:translate(30.023px,-50.228px)}
+  75.00000% {transform:translate(0.000px,-52.000px)}
+  79.16667% {transform:translate(-30.023px,-50.228px)}
+  83.33333% {transform:translate(-58.000px,-45.033px)}
+  87.50000% {transform:translate(-82.024px,-36.770px)}
+  91.66667% {transform:translate(-100.459px,-26.000px)}
+  95.83333% {transform:translate(-112.047px,-13.459px)}
+  100.00000% {transform:translate(-116.000px,-0.000px)}
+}
+@keyframes aeraOrbitDash { to {stroke-dashoffset:-100} }
 @keyframes aeraColorLeft3 {
   0%,100% {transform:translateX(0)}
-  25% {transform:translate(45px,-12px)}
+  25% {transform:translate(45px,-8px)}
   50% {transform:translateX(90px)}
-  75% {transform:translate(45px,12px)}
+  75% {transform:translate(45px,8px)}
 }
 @keyframes aeraColorRight3 {
   0%,100% {transform:translateX(0)}
-  25% {transform:translate(-45px,12px)}
+  25% {transform:translate(-45px,8px)}
   50% {transform:translateX(-90px)}
-  75% {transform:translate(-45px,-12px)}
+  75% {transform:translate(-45px,-8px)}
 }
 @keyframes aeraTypeA3 {
   0%,100% {font-family:var(--font-main);font-weight:900;transform:scale(1,1)}
@@ -140,4 +183,10 @@ main > section[id] { scroll-margin-top: 85px; }
   .aera-menu-brand .aera-menu-art {max-height:clamp(200px,33vh,310px); min-height:0; flex-shrink:1;}
   .aera-menu-result .aera-menu-art {max-height:80px;}
   .aera-menu-result p {margin:4px 0 0;}
+}
+
+/* Немного крупнее цветовые образцы и типографика. */
+.aera-menu-color .aera-menu-art, .aera-menu-type .aera-menu-art { max-height: 138px; }
+@media (min-width:601px) and (min-height:700px) {
+  .aera-menu-color .aera-menu-art, .aera-menu-type .aera-menu-art { max-height:clamp(80px,13.8vh,133px); }
 }
