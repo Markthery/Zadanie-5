@@ -242,3 +242,59 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Аудитория: схема воздушного маршрута */
+#brief .audience-route-marker { display: none; }
+#brief .audience-station-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: .5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #brief:not(.brief-motion-paused) .audience-route-trace {
+    stroke-dasharray: 100;
+    animation: audience-route-draw 5.4s linear infinite;
+  }
+  #brief:not(.brief-motion-paused) .audience-route-marker {
+    display: block;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: audience-route-travel 5.4s linear infinite;
+  }
+  #brief:not(.brief-motion-paused) .audience-station-ring {
+    animation: audience-station-pulse 5.4s ease-out infinite;
+  }
+  #brief .audience-station-two .audience-station-ring { animation-delay: 2.16s; }
+  #brief .audience-station-three .audience-station-ring { animation-delay: 4.32s; }
+}
+@keyframes audience-route-draw {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes audience-route-travel {
+  0% { transform: translate(32.00px, 108.00px) rotate(0.00deg); opacity: 0; }
+  5% { transform: translate(49.15px, 104.28px) rotate(-24.12deg); opacity: 1; }
+  10% { transform: translate(63.97px, 94.66px) rotate(-39.89deg); opacity: 1; }
+  15% { transform: translate(76.62px, 82.69px) rotate(-45.71deg); opacity: 1; }
+  20% { transform: translate(88.80px, 70.13px) rotate(-45.07deg); opacity: 1; }
+  25% { transform: translate(101.77px, 58.24px) rotate(-39.14deg); opacity: 1; }
+  30% { transform: translate(116.27px, 48.43px) rotate(-28.25deg); opacity: 1; }
+  35% { transform: translate(132.69px, 42.05px) rotate(-13.89deg); opacity: 1; }
+  40% { transform: translate(150.00px, 40.00px) rotate(0.00deg); opacity: 1; }
+  45% { transform: translate(167.62px, 42.13px) rotate(14.15deg); opacity: 1; }
+  50% { transform: translate(183.99px, 48.57px) rotate(28.47deg); opacity: 1; }
+  55% { transform: translate(198.46px, 58.42px) rotate(39.27deg); opacity: 1; }
+  60% { transform: translate(211.40px, 70.33px) rotate(45.13deg); opacity: 1; }
+  65% { transform: translate(223.58px, 82.88px) rotate(45.67deg); opacity: 1; }
+  70% { transform: translate(236.23px, 94.83px) rotate(39.74deg); opacity: 1; }
+  75% { transform: translate(251.08px, 104.37px) rotate(23.82deg); opacity: 1; }
+  77% { transform: translate(257.74px, 106.70px) rotate(14.50deg); opacity: 1; }
+  80% { transform: translate(268.00px, 108.00px) rotate(0.00deg); opacity: 0; }
+  100% { transform: translate(268px, 108px); opacity: 0; }
+}
+@keyframes audience-station-pulse {
+  0% { transform: scale(.75); opacity: .9; }
+  14% { transform: scale(1.6); opacity: 0; }
+  15%, 100% { transform: scale(1); opacity: .45; }
+}
