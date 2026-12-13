@@ -1,0 +1,156 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;900&family=Unbounded:wght@400;700;900&display=swap');
+
+/* Общий стиль AERA */
+
+:root {
+  --brand-blue: #2348eb;
+  --brand-white: #ffffff;
+  --font-main: 'Onest', Arial, sans-serif;
+  --font-accent: 'Unbounded', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--brand-white);
+  color: var(--brand-blue);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Общая навигация */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 20px 5%;
+  border-bottom: 1px solid var(--brand-blue);
+}
+
+header > a {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Общие разделы */
+
+section {
+  padding: 80px 5%;
+  border-bottom: 1px solid #2348eb33;
+}
+
+#home {
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-size: clamp(72px, 20vw, 260px);
+  font-weight: 900;
+  letter-spacing: -0.09em;
+  line-height: 0.9;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: clamp(36px, 7vw, 100px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+p {
+  max-width: 700px;
+}
+
+/* Общие элементы интерфейса */
+
+button {
+  background: var(--brand-blue);
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+
+footer {
+  padding: 30px 5%;
+  background: var(--brand-blue);
+  color: white;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 650px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  section {
+    padding: 48px 5%;
+  }
+
+  #home {
+    min-height: 300px;
+  }
+
+  h1 {
+    font-size: 22vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
