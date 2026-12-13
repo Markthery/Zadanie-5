@@ -1,0 +1,41 @@
+/* Графическая навигация AERA */
+#menu-open {display:inline-flex;align-items:center;gap:12px;background:transparent;color:var(--brand-blue);padding:10px 0;font-weight:700;}
+#menu-open svg {width:24px;height:24px;}
+#brand-menu {position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,1000px);max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;background:#fff;color:var(--brand-blue);overflow:auto;}
+#brand-menu::backdrop {background:#10245e99;}
+#brand-menu[open] {animation:aera-menu-slide .45s cubic-bezier(.2,.8,.2,1) both;}
+body.aera-menu-open {overflow:hidden;}
+.aera-menu-inner {padding:clamp(16px,3vw,40px);min-height:100%;display:flex;flex-direction:column;gap:14px;}
+.aera-menu-top,.aera-menu-bottom {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.aera-menu-top h2 {font-size:clamp(24px,4vw,48px);margin:0;letter-spacing:-.06em;}
+.aera-menu-close {background:transparent;color:inherit;padding:8px;font-size:26px;line-height:1;}
+.aera-menu-grid {display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:minmax(180px,1fr) minmax(180px,1fr) auto;gap:8px;flex:1;}
+.aera-menu-tile {position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;padding:clamp(16px,2.4vw,30px);text-decoration:none;overflow:hidden;color:inherit;isolation:isolate;}
+.aera-menu-tile:focus-visible {outline:3px solid currentColor;outline-offset:-6px;}
+.aera-menu-tile strong {font-size:clamp(23px,3.8vw,46px);letter-spacing:-.06em;line-height:1.05;overflow-wrap:anywhere;}
+.aera-menu-meta {display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;letter-spacing:.1em;}
+.aera-menu-meta span:last-child {font-size:24px;line-height:1;transition:transform .3s;}
+.aera-menu-tile:hover .aera-menu-meta span:last-child {transform:translate(3px,-3px);}
+.aera-menu-brand {grid-row:span 2;background:#2348eb;color:white;}
+.aera-menu-color {background:#dce8ff;color:#2348eb;}
+.aera-menu-type {background:#10245e;color:white;}
+.aera-menu-result {grid-column:1/-1;background:#f0f5ff;color:#2348eb;display:grid;grid-template-columns:1fr minmax(100px,32%);align-items:end;}
+.aera-menu-result .aera-menu-meta {grid-column:1/-1;}
+.aera-menu-art {width:100%;max-height:130px;transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.aera-menu-brand .aera-menu-art {max-height:240px;}
+.aera-menu-result .aera-menu-art {max-height:105px;}
+.aera-menu-tile:hover .aera-menu-art {transform:translate(4px,-5px) rotate(-3deg);}
+.aera-menu-brand .menu-orbits {transform-origin:center;transform-box:fill-box;transition:transform .8s;}
+.aera-menu-brand:hover .menu-orbits {transform:rotate(15deg);}
+.aera-menu-bottom {font-size:11px;letter-spacing:.1em;flex-wrap:wrap;}
+#brand-menu[open] .aera-menu-tile {animation:aera-menu-in .55s cubic-bezier(.2,.8,.2,1) both;}
+#brand-menu[open] .aera-menu-tile:nth-child(2){animation-delay:.06s;}
+#brand-menu[open] .aera-menu-tile:nth-child(3){animation-delay:.12s;}
+#brand-menu[open] .aera-menu-tile:nth-child(4){animation-delay:.18s;}
+@keyframes aera-menu-slide {from{transform:translateX(100%);}to{transform:translateX(0);}}
+@keyframes aera-menu-in {from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:600px){.aera-menu-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}.aera-menu-brand{grid-column:1/-1;grid-row:auto;min-height:240px;}.aera-menu-brand .aera-menu-art{max-height:125px;}.aera-menu-color,.aera-menu-type{min-height:165px;}.aera-menu-tile strong{font-size:clamp(18px,5vw,28px);}.aera-menu-meta{font-size:9px;letter-spacing:0;}.aera-menu-result{min-height:125px;}.aera-menu-top h2{font-size:25px;}}
+@media(prefers-reduced-motion:reduce){#brand-menu[open],#brand-menu[open] .aera-menu-tile{animation:none;}.aera-menu-art,.aera-menu-meta span:last-child,.aera-menu-brand .menu-orbits{transition:none;}}
+@media print{#brand-menu,#menu-open{display:none!important;}}
+.aera-menu-tile:hover {text-decoration:none;}
+.aera-menu-result p {margin:8px 0 0;}
