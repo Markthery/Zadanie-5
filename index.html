@@ -7,33 +7,303 @@
         content="width=device-width, initial-scale=1.0">
   <title>AERA — интерактивный брендбук</title>
   <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/brief.css">
 </head>
 <body>
 
   <header>
     <a href="#home">AERA</a>
 
-    <nav aria-label="Основная навигация">
-      <a href="#brief">Бриф</a>
-      <a href="#color">Цвет</a>
-      <a href="#type">Типографика</a>
-      <a href="#result">Применение и итог</a>
+    <button id="menu-open" type="button" aria-haspopup="dialog" aria-controls="brand-menu" aria-expanded="false">
+  Меню
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+</button>
+<dialog id="brand-menu" aria-labelledby="menu-title">
+  <div class="aera-menu-inner">
+    <div class="aera-menu-top">
+      <h2 id="menu-title">Куда летим?</h2>
+      <button id="menu-close" class="aera-menu-close" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <nav class="aera-menu-grid" aria-label="Разделы брендбука">
+      <a class="aera-menu-tile aera-menu-brand" href="#brief">
+        <div class="aera-menu-meta"><span>01 / BRAND</span><span aria-hidden="true">↗</span></div>
+        <strong>Движение<br>без границ.</strong>
+        <svg class="aera-menu-art" viewBox="0 -14 300 208" aria-hidden="true">
+          <g class="menu-orbits" stroke="currentColor" fill="none" opacity=".65">
+            <g class="menu-orbit-a" transform="rotate(-28 150 90)">
+              <ellipse cx="150" cy="90" rx="130" ry="45"/>
+              <circle class="menu-orbit-dot-a" cx="150" cy="90" r="4" fill="currentColor" stroke="none"/>
+            </g>
+            <g class="menu-orbit-b" transform="rotate(28 150 90)">
+              <ellipse cx="150" cy="90" rx="116" ry="52"/>
+              <circle class="menu-orbit-dot-b" cx="150" cy="90" r="3" fill="currentColor" stroke="none"/>
+            </g>
+            <circle class="menu-orbit-dash" cx="150" cy="90" r="82" stroke-dasharray="3 7"/>
+          </g>
+          <g class="menu-aircraft"><g fill="currentColor" transform="translate(73 52) scale(.19) translate(-370 -330)">
+            <path d="M378 654 C430 611 490 588 589 557 C546 557 499 565 463 576 C436 531 408 489 378 465 C441 450 477 470 518 501 C571 542 628 562 742 504 C668 428 593 368 510 342 C618 323 708 361 870 436 C925 462 960 441 1040 411 C1091 391 1132 388 1162 405 C1199 428 1154 450 1083 462 C925 483 804 520 688 549 C554 581 460 603 378 654 Z"/>
+            <path d="M1090 480 C987 493 882 518 798 548 C781 554 771 570 749 597 C708 651 655 691 601 714 C704 725 797 645 893 570 C966 515 1022 497 1090 480 Z"/>
+          </g></g>
+        </svg>
+        <span>О бренде</span>
+      </a>
+      <a class="aera-menu-tile aera-menu-color" href="#color">
+        <div class="aera-menu-meta"><span>02 / COLOR</span><span aria-hidden="true">↗</span></div>
+        <svg class="aera-menu-art" viewBox="0 0 240 130" aria-hidden="true">
+          <defs>
+            <clipPath id="menu-color-intersection" clipPathUnits="userSpaceOnUse">
+              <circle class="menu-color-left" cx="75" cy="65" r="54"/>
+            </clipPath>
+          </defs>
+          <circle class="menu-color-left" cx="75" cy="65" r="54" fill="#2348eb"/>
+          <circle class="menu-color-right" cx="165" cy="65" r="54" fill="white"/>
+          <g clip-path="url(#menu-color-intersection)">
+            <circle class="menu-color-right" cx="165" cy="65" r="54" fill="#10245e"/>
+          </g>
+        </svg>
+        <strong>Цвет.</strong>
+      </a>
+      <a class="aera-menu-tile aera-menu-type" href="#type">
+        <div class="aera-menu-meta"><span>03 / TYPE</span><span aria-hidden="true">↗</span></div>
+        <svg class="aera-menu-art" viewBox="0 0 240 142" aria-hidden="true">
+          <path class="menu-type-guides" d="M0 26H240M0 112H240" stroke="white" stroke-dasharray="3 5" opacity=".4"/>
+          <text class="menu-type-a" x="65" y="107" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-size="90" font-weight="900" fill="white">А</text>
+          <text class="menu-type-b" x="177" y="107" text-anchor="middle" font-family="Unbounded,Arial,sans-serif" font-size="90" font-weight="400" fill="white">а</text>
+        </svg>
+        <strong>Типографика.</strong>
+      </a>
+      <a class="aera-menu-tile aera-menu-result" href="#result">
+        <div class="aera-menu-meta"><span>04 / APPLICATION</span><span aria-hidden="true">↗</span></div>
+        <div><strong>Бренд в действии.</strong><p>Применение и итог</p></div>
+        <svg class="aera-menu-art" viewBox="0 0 180 95" aria-hidden="true">
+          <g transform="translate(13 17) rotate(-8 76 31)"><rect width="150" height="62" fill="#2348eb"/><path d="M112 0V62" stroke="white" stroke-dasharray="3 3"/><text x="9" y="27" font-size="25" font-weight="900" fill="white">AERA</text><text x="10" y="38" font-size="7" fill="white">BOARDING PASS</text><path d="M12 44v11m4-11v11m6-11v11m3-11v11m7-11v11m4-11v11m6-11v11m3-11v11m8-11v11m4-11v11" stroke="white" stroke-width="2"/><text x="118" y="36" font-size="15" fill="white">001</text></g>
+        </svg>
+      </a>
     </nav>
+    <div class="aera-menu-bottom"><span>ABOVE THE HORIZON</span><span>AERA / 2026</span></div>
+  </div>
+</dialog>
+    
   </header>
 
   <main>
     <!-- Первый экран: Полина -->
-    <section id="home">
-      <h1>AERA</h1>
-      <p>Интерактивный брендбук</p>
-    </section>
+    
+<!-- Первый экран: Полина -->
+<section id="home" class="brand-hero">
+
+  <div class="hero-meta">
+    <span>Брендбук / Авиакомпания</span>
+    <span>2026</span>
+  </div>
+
+  <h1 class="hero-name" id="hero-name">AERA</h1>
+
+  <div class="hero-sky">
+
+    <div class="hero-clouds" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </div>
+
+    <div class="hero-clouds hero-clouds-front" aria-hidden="true">
+      <i></i>
+    </div>
+
+    <div class="hero-logo" aria-hidden="true">
+      <svg class="hero-mark" viewBox="370 330 815 395" aria-hidden="true">
+
+  <path class="plane-upper" fill="currentColor"
+    d="M378 654 C430 611 490 588 589 557
+       C546 557 499 565 463 576
+       C436 531 408 489 378 465
+       C441 450 477 470 518 501
+       C571 542 628 562 742 504
+       C668 428 593 368 510 342
+       C618 323 708 361 870 436
+       C925 462 960 441 1040 411
+       C1091 391 1132 388 1162 405
+       C1199 428 1154 450 1083 462
+       C925 483 804 520 688 549
+       C554 581 460 603 378 654 Z"/>
+
+  <path class="plane-lower" fill="currentColor"
+    d="M1090 480
+       C987 493 882 518 798 548
+       C781 554 771 570 749 597
+       C708 651 655 691 601 714
+       C704 725 797 645 893 570
+       C966 515 1022 497 1090 480 Z"/>
+
+</svg>
+      <span class="hero-wordmark" id="hero-wordmark">AERA</span>
+    </div>
+
+    <span class="hero-flight">
+      <span id="hero-flight-name">AERA</span> / FLIGHT 001
+    </span>
+
+  </div>
+
+  <div class="hero-foot">
+    <div>
+      <p class="hero-slogan" id="hero-slogan">Выше границ</p>
+      <p class="hero-description">
+        Интерактивный брендбук авиакомпании
+      </p>
+    </div>
+
+    <a class="hero-link" href="#brief">
+      Начать знакомство ↗
+    </a>
+  </div>
+
+</section>
 
     <!-- Бриф: Полина -->
     <section id="brief">
-      <h2>Бриф</h2>
-      <p>Раздел в разработке</p>
-    </section>
-
+  <div class="brief-top brief-reveal">
+    <span>01 / Идентичность</span><span><span data-brief-name>AERA</span> / BRAND GUIDELINES</span><button type="button" id="brief-motion" class="brief-text-button" aria-pressed="false">Остановить анимации брифа</button>
+  </div>
+  <div class="brief-scroll-stage">
+    <div class="brief-heading">
+    <div class="brief-heading-copy">
+      <h2><span class="brief-heading-line">Мир больше,</span> <span class="brief-heading-line">чем кажется.</span></h2>
+      <div class="brief-flight-cursors" aria-hidden="true">
+        <span class="brief-flight-cursor brief-cursor-pilot">Пилот</span>
+        <span class="brief-flight-cursor brief-cursor-nav">Навигатор</span>
+      </div>
+      <div class="brief-fill-meter" aria-hidden="true"><span>МАРШРУТ / <span id="brief-fill-percent">000</span>%</span><span class="brief-fill-track"><i></i></span></div>
+    </div>
+    <svg viewBox="0 0 815 395" class="brief-heading-plane" aria-hidden="true" fill="currentColor">
+      <g transform="translate(-370 -330)">
+        <path d="M378 654 C430 611 490 588 589 557 C546 557 499 565 463 576 C436 531 408 489 378 465 C441 450 477 470 518 501 C571 542 628 562 742 504 C668 428 593 368 510 342 C618 323 708 361 870 436 C925 462 960 441 1040 411 C1091 391 1132 388 1162 405 C1199 428 1154 450 1083 462 C925 483 804 520 688 549 C554 581 460 603 378 654 Z"/>
+        <path d="M1090 480 C987 493 882 518 798 548 C781 554 771 570 749 597 C708 651 655 691 601 714 C704 725 797 645 893 570 C966 515 1022 497 1090 480 Z"/>
+      </g>
+    </svg>
+  </div>
+  </div>
+  <p class="brief-intro brief-reveal"><span data-brief-name>AERA</span> — современная пассажирская авиакомпания, для которой путешествие — это возможность выйти за пределы привычного.</p>
+  <div class="brief-grid brief-reveal">
+    <details class="brief-item brief-audience">
+      <summary class="brief-card-trigger">
+      <div class="brief-card-meta"><span>01 / PEOPLE</span><span class="brief-disclosure-icon" aria-hidden="true">+</span></div>
+      <svg class="brief-art audience-route-art" viewBox="0 0 300 160" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width=".65" opacity=".18">
+    <path d="M16 20H284M16 80H284M16 140H284M32 10V150M150 10V150M268 10V150" stroke-dasharray="2 5"/>
+  </g>
+  <path d="M32 108 C76 108 90 40 150 40 S224 108 268 108" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" opacity=".45"/>
+  <path class="audience-route-trace" d="M32 108 C76 108 90 40 150 40 S224 108 268 108" pathLength="100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <g class="audience-station audience-station-one" transform="translate(32 108)">
+    <circle class="audience-station-ring" r="11" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle r="5" fill="currentColor"/>
+  </g>
+  <g class="audience-station audience-station-two" transform="translate(150 40)">
+    <circle class="audience-station-ring" r="11" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle r="5" fill="currentColor"/>
+  </g>
+  <g class="audience-station audience-station-three" transform="translate(268 108)">
+    <circle class="audience-station-ring" r="11" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle r="5" fill="currentColor"/>
+  </g>
+  <g fill="currentColor" font-family="inherit" font-size="10" font-weight="600" text-anchor="middle">
+    <text x="32" y="137">Отдых</text>
+    <text x="150" y="19">Работа</text>
+    <text x="268" y="137">Близкие</text>
+  </g>
+  <g class="audience-route-marker">
+    <circle r="9" fill="#dce8ff" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M-5 -3L5 0L-5 3L-2 0Z" fill="currentColor"/>
+  </g>
+</svg>
+      <span class="brief-card-title">Аудитория</span><span class="brief-card-summary" id="brief-audience">Люди, открытые новым впечатлениям</span>
+    
+        <span class="brief-card-action"><span class="brief-more">Подробнее</span><span class="brief-less">Свернуть</span></span>
+      </summary>
+      <div class="brief-card-content"><p class="brief-detail">Активные путешественники 18–40 лет.</p><p>Они путешествуют ради отдыха, работы, новых впечатлений и встреч с близкими. Для них важны доступность, удобство и свобода выбора.</p></div>
+    </details>
+    <details class="brief-item brief-goal">
+      <summary class="brief-card-trigger">
+      <div class="brief-card-meta"><span>02 / PURPOSE</span><span class="brief-disclosure-icon" aria-hidden="true">+</span></div>
+      <svg class="brief-art" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle class="brief-radar-ring" cx="150" cy="80" r="58"/><circle cx="150" cy="80" r="38"/><circle cx="150" cy="80" r="18"/><path d="M150 12v136M82 80h136" opacity=".4"/></g><g class="brief-radar-arm"><path d="M150 80L194 35A63 63 0 0 1 211 65Z" fill="currentColor" opacity=".2"/><path d="M150 80L194 35" stroke="currentColor" stroke-width="2"/></g><circle cx="150" cy="80" r="5" fill="currentColor"/></svg>
+      <span class="brief-card-title">Миссия</span><span class="brief-card-summary" id="brief-goal">Создать узнаваемый современный бренд</span>
+    
+        <span class="brief-card-action"><span class="brief-more">Подробнее</span><span class="brief-less">Свернуть</span></span>
+      </summary>
+      <div class="brief-card-content"><p class="brief-detail">Сделать путешествия естественной частью жизни.</p><p>AERA стремится сформировать эмоциональную связь с аудиторией и сделать комфортные перелёты частью повседневной жизни.</p></div>
+    </details>
+    <details class="brief-item brief-character">
+      <summary class="brief-card-trigger">
+      <div class="brief-card-meta"><span>03 / SPIRIT</span><span class="brief-disclosure-icon" aria-hidden="true">+</span></div>
+      <svg class="brief-art" viewBox="0 0 300 160" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path class="brief-wave-one" d="M-30 118Q40 118 88 77T206 46T330 8"/><path class="brief-wave-two" d="M-30 138Q40 138 88 97T206 66T330 28"/><path class="brief-wave-three" d="M-30 158Q40 158 88 117T206 86T330 48"/></g></svg>
+      <span class="brief-card-title">Характер</span><span class="brief-card-summary" id="brief-character">Свобода, движение, лёгкость</span>
+    
+        <span class="brief-card-action"><span class="brief-more">Подробнее</span><span class="brief-less">Свернуть</span></span>
+      </summary>
+      <div class="brief-card-content"><p class="brief-detail">Открытость новому и ощущение воздуха.</p><p>Свободный, динамичный, открытый и современный характер отражается в крупной типографике, воздушном пространстве и плавном движении графики.</p></div>
+    </details>
+  </div>
+  <div class="brief-ticker" aria-hidden="true"><div class="brief-ticker-track"><span>СВОБОДА ✳ ДВИЖЕНИЕ ✳ НОВЫЕ ГОРИЗОНТЫ ✳ </span><span>СВОБОДА ✳ ДВИЖЕНИЕ ✳ НОВЫЕ ГОРИЗОНТЫ ✳ </span></div></div>
+  <div class="brief-editor brief-reveal">
+    <div class="brief-top"><span>02 / Персонализация</span><span>DESIGN YOUR FLIGHT</span></div>
+    <h3 class="brief-editor-heading">Примерь айдентику.</h3>
+    <p>Создай свою версию айдентики AERA. Название и слоган сразу появятся на посадочном талоне, а затем — в итоговых макетах.</p>
+    <div class="brief-editor-grid">
+      <div class="brief-controls">
+        <div class="ticket-form-meta"><span>01 / ПАРАМЕТРЫ ПОЛЁТА</span><span>✳</span></div>
+        <label for="brief-name-input">Название для примерки</label>
+        <input id="brief-name-input" type="text" maxlength="24" required aria-describedby="brief-name-error" value="AERA">
+        <p class="brief-error" id="brief-name-error" aria-live="polite"></p>
+        <label for="brief-slogan-input">Слоган</label>
+        <input id="brief-slogan-input" type="text" maxlength="80" required aria-describedby="brief-slogan-error" value="Выше границ">
+        <p class="brief-error" id="brief-slogan-error" aria-live="polite"></p>
+        <p class="brief-option-label">Или выбери готовый слоган</p>
+        <div class="brief-options">
+          <button type="button" data-brief-slogan="Выше границ">Выше границ</button>
+          <button type="button" data-brief-slogan="Меняй горизонт">Меняй горизонт</button>
+          <button type="button" data-brief-slogan="Мир ближе">Мир ближе</button>
+          <button type="button" data-brief-slogan="Свобода движения">Свобода движения</button>
+        </div>
+        <button type="button" class="brief-text-button" id="brief-reset">↺ Вернуть название и слоган</button>
+        <p class="brief-note">Настройки сохраняются только в этом браузере.</p>
+      </div>
+      <div class="ticket-lab">
+        <div class="ticket-toolbar" aria-label="Настройки предпросмотра">
+          <div class="ticket-layout-buttons" role="group" aria-label="Композиция логотипа">
+            <button type="button" data-ticket-layout="vertical" aria-pressed="true">Вертикально</button>
+            <button type="button" data-ticket-layout="horizontal" aria-pressed="false">Горизонтально</button>
+          </div>
+          <button type="button" id="ticket-guides-toggle" aria-pressed="false">⌗ Сетка</button>
+        </div>
+        <div class="brief-preview ticket-preview" id="brief-preview" data-ticket-layout="vertical">
+          <div class="ticket-main">
+            <div class="brief-preview-meta"><span>BOARDING PASS / IDENTITY LAB</span><span>2026</span></div>
+            <div class="ticket-composition">
+              <div class="ticket-guides" aria-hidden="true"><i></i><i></i><i></i><i></i><span>01 / LOGO GRID</span></div>
+              <div class="brief-preview-art">
+                <svg viewBox="0 0 815 395" fill="currentColor" aria-hidden="true"><g transform="translate(-370 -330)"><path class="ticket-plane-part" d="M378 654 C430 611 490 588 589 557 C546 557 499 565 463 576 C436 531 408 489 378 465 C441 450 477 470 518 501 C571 542 628 562 742 504 C668 428 593 368 510 342 C618 323 708 361 870 436 C925 462 960 441 1040 411 C1091 391 1132 388 1162 405 C1199 428 1154 450 1083 462 C925 483 804 520 688 549 C554 581 460 603 378 654 Z"/><path class="ticket-plane-part" d="M1090 480 C987 493 882 518 798 548 C781 554 771 570 749 597 C708 651 655 691 601 714 C704 725 797 645 893 570 C966 515 1022 497 1090 480 Z"/></g></svg>
+                <div class="ticket-word"><strong id="brief-preview-name">AERA</strong></div>
+              </div>
+              <div class="ticket-slogan"><span id="brief-preview-slogan">Выше границ</span></div>
+            </div>
+            <div class="ticket-route"><span>FROM / HERE</span><span class="ticket-route-line" aria-hidden="true"></span><span>TO / BEYOND</span></div>
+          </div>
+          <div class="ticket-stub">
+            <div><span class="ticket-micro">FLIGHT</span><strong>001</strong></div>
+            <div><span class="ticket-micro">DESTINATION</span><b>BEYOND.</b></div>
+            <div><span class="ticket-micro">CLASS</span><b>CREATIVE</b></div>
+            <div class="ticket-code"><svg id="ticket-barcode" viewBox="0 0 180 38" preserveAspectRatio="none" aria-hidden="true"></svg><span id="ticket-code-number">AERA / 001</span></div>
+            <span class="ticket-micro">DEMO / НЕ ПРОЕЗДНОЙ ДОКУМЕНТ</span>
+          </div>
+        </div>
+        <p class="ticket-caption">Живой предпросмотр · композиция и сетка меняют только этот образец.</p>
+      </div>
+    </div>
+    <a class="brief-next" href="#color">Далее — цветовая система <span>↗</span></a>
+  </div>
+</section>
+    
     <!-- Цвет: Анастасия -->
     <section id="color">
       <h2>Цвет</h2>
@@ -78,5 +348,7 @@
 </footer>
 
 <script type="module" src="js/app.js"></script>
+<script type="module" src="js/menu.js"></script>
+<script type="module" src="js/brief.js"></script>
 </body>
 </html>
