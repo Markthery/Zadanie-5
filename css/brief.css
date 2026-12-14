@@ -1,0 +1,300 @@
+/* Бриф AERA. Все стили ограничены разделом #brief. */
+#brief {overflow:visible; color:var(--brand-blue); background:#fff;}
+#brief .brief-top {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:12px;}
+#brief .brief-heading {display:grid;grid-template-columns: minmax(0, 1fr) minmax(90px, 23%);gap:20px;align-items:center;margin:clamp(35px,6vw,90px) 0 24px;}
+#brief .brief-heading h2 {margin:0;font-size:clamp(40px,8.5vw,142px);line-height:.96;letter-spacing:-.075em;overflow-wrap:anywhere;}
+#brief .brief-heading h2 span {display:block;}
+#brief .brief-heading-plane {width:100%;height:auto;}
+#brief .brief-intro {max-width:780px;font-size:clamp(18px,2.4vw,30px);line-height:1.35;letter-spacing:-.025em;margin:0 0 clamp(35px,6vw,80px);}
+#brief .brief-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+#brief .brief-item {display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:clamp(16px,2.6vw,36px);overflow:hidden;background:#dce8ff;color:#2348eb;}
+#brief .brief-goal {background:#2348eb;color:#fff;}
+#brief .brief-character {background:#10245e;color:#fff;}
+#brief .brief-card-meta {display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;gap:10px;}
+#brief .brief-card-meta span:last-child {font-size:22px;line-height:1;}
+#brief .brief-art {display:block;width:100%;height:auto;max-height:200px;margin:20px 0;overflow:hidden;}
+#brief .brief-item h3 {font-size:clamp(23px,3vw,44px);line-height:1.05;letter-spacing:-.055em;margin:0 0 10px;}
+#brief .brief-item p {font-size:clamp(15px,1.35vw,19px);margin:0;line-height:1.35;overflow-wrap:anywhere;}
+#brief .brief-item .brief-detail {font-size:13px;margin-top:12px;opacity:.85;}
+#brief .brief-ticker {overflow:hidden;margin:26px 0 clamp(70px,10vw,140px);padding:16px 0;border-block:1px solid currentColor;}
+#brief .brief-ticker-track {display:flex;width:max-content;font-weight:900;font-size:clamp(22px,4vw,56px);letter-spacing:-.045em;white-space:nowrap;}
+#brief .brief-ticker-track span {padding-right:.4em;}
+#brief .brief-editor-heading {font-size:clamp(38px,7vw,100px);line-height:.95;letter-spacing:-.065em;margin:32px 0 12px;}
+#brief .brief-editor > p {font-size:clamp(16px,2vw,24px);margin-bottom:28px;}
+#brief .brief-editor-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:stretch;}
+#brief .brief-controls {min-width:0;display:flex;flex-direction:column;align-items:stretch;}
+#brief .brief-controls label {font-size:13px;font-weight:600;}
+#brief .brief-controls input {width:100%;min-width:0;border:0;border-bottom:1px solid currentColor;border-radius:0;color:inherit;background:transparent;padding:10px 0;font:inherit;font-size:clamp(18px,2vw,26px);}
+#brief .brief-controls input[aria-invalid=true] {border-color:#a62920;}
+#brief .brief-error {color:#a62920;font-size:13px;margin:4px 0 14px;min-height:1.5em;}
+#brief .brief-option-label {font-size:13px;font-weight:600;margin:0 0 10px;}
+#brief .brief-options {display:flex;flex-wrap:wrap;gap:8px;}
+#brief .brief-options button {background:#fff;border:1px solid currentColor;color:#2348eb;padding:9px 12px;font-size:14px;transition:background .22s,color .22s,transform .22s;}
+#brief .brief-options button[aria-pressed=true], #brief .brief-options button:hover {background:#2348eb;color:white;border-color:#2348eb;}
+#brief .brief-options button:hover {transform:translateY(-2px);}
+#brief .brief-text-button {background:transparent;color:inherit;padding:5px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start;text-transform:none;letter-spacing:normal;}
+#brief #brief-reset {margin-top:22px;}
+#brief .brief-note {font-size:12px;opacity:.8;}
+#brief .brief-preview {background:#2348eb;color:white;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(20px,3vw,40px);overflow:hidden;isolation:isolate;}
+#brief .brief-preview-meta {display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.08em;}
+#brief .brief-preview-art {display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-width:0;}
+#brief .brief-preview-art svg {width:40%;max-width:180px;height:auto;}
+#brief #brief-preview-name {font-size:clamp(28px,6vw,84px);line-height:1;letter-spacing:-.06em;max-width:100%;overflow-wrap:anywhere;}
+#brief #brief-preview-slogan {font-size:clamp(16px,2vw,26px);max-width:100%;overflow-wrap:anywhere;}
+#brief .brief-next {display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid currentColor;margin-top:48px;padding-top:16px;color:inherit;text-decoration:none;font-weight:600;}
+#brief .brief-next span {font-size:34px;transition:transform .25s;}
+#brief .brief-next:hover span {transform:translate(4px,-4px);}
+/* Анимации запускаются только после подключения JS. */
+@media (prefers-reduced-motion:no-preference) {
+  #brief.brief-motion-ready .brief-reveal {opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .8s cubic-bezier(.16,1,.3,1);}
+  #brief.brief-motion-ready .brief-reveal.is-visible {opacity:1;transform:none;}
+  #brief .brief-grid.is-visible .brief-item {animation:briefCard .8s cubic-bezier(.16,1,.3,1) both;}
+  #brief .brief-grid.is-visible .brief-item:nth-child(2) {animation-delay:.12s;}
+  #brief .brief-grid.is-visible .brief-item:nth-child(3) {animation-delay:.24s;}
+  #brief .brief-route {animation:briefRoute 1.8s linear infinite;}
+  #brief .brief-person-one {transform-origin:98px 57px;animation:briefBeacon 2.4s ease-in-out infinite;}
+  #brief .brief-person-two {transform-origin:196px 111px;animation:briefBeacon 2.4s .6s ease-in-out infinite;}
+  #brief .brief-person-three {transform-origin:150px 80px;animation:briefBeacon 2.4s 1.2s ease-in-out infinite;}
+  #brief .brief-radar-arm {transform-origin:150px 80px;animation:briefRadar 3.2s linear infinite;}
+  #brief .brief-radar-ring {transform-origin:150px 80px;animation:briefBeacon 2s ease-in-out infinite;}
+  #brief .brief-wave-one,#brief .brief-wave-two,#brief .brief-wave-three {animation:briefWave 2.6s ease-in-out infinite;}
+  #brief .brief-wave-two {animation-delay:-.35s;} #brief .brief-wave-three {animation-delay:-.7s;}
+  #brief .brief-ticker-track {animation:briefTicker 20s linear infinite;}
+  #brief .brief-preview .brief-changed {animation:briefChange .42s cubic-bezier(.16,1,.3,1) both;}
+}
+@keyframes briefCard {from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:none;}}
+@keyframes briefRoute {to{stroke-dashoffset:-40;}}
+@keyframes briefBeacon {0%,100%{opacity:.55;transform:scale(.8);}50%{opacity:1;transform:scale(1.25);}}
+@keyframes briefRadar {to{transform:rotate(360deg);}}
+@keyframes briefWave {0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+@keyframes briefTicker {to{transform:translateX(-50%);}}
+@keyframes briefChange {from{opacity:.2;transform:translateY(12px);}to{opacity:1;transform:none;}}
+#brief.brief-motion-paused *,#brief.brief-motion-paused *::before,#brief.brief-motion-paused *::after {animation:none!important;transition:none!important;}
+#brief.brief-motion-paused .brief-reveal {opacity:1!important;transform:none!important;}
+@media(max-width:700px){#brief .brief-grid,#brief .brief-editor-grid {grid-template-columns:1fr;}#brief .brief-heading {grid-template-columns:1fr 90px;gap:8px;}#brief .brief-heading h2{font-size:clamp(32px,8.5vw,60px);}#brief .brief-art {max-height:145px;}#brief .brief-item {min-height:235px;}#brief .brief-preview {min-height:260px;}}
+@media(prefers-reduced-motion:reduce){#brief #brief-motion{display:none;}#brief * {animation:none!important;transition:none!important;}}
+@media print{#brief .brief-editor,#brief .brief-ticker,#brief .brief-art,#brief .brief-heading-plane {display:none!important;}#brief .brief-reveal{opacity:1!important;transform:none!important;animation:none!important;}#brief .brief-item{color:#2348eb;background:white;}}
+
+/* Раскрывающиеся карточки: нативные details/summary. */
+#brief .brief-grid {align-items:start;}
+#brief details.brief-item {display:block;}
+#brief .brief-card-trigger {display:flex;flex-direction:column;list-style:none;cursor:pointer;min-height:100%;}
+#brief .brief-card-trigger::-webkit-details-marker {display:none;}
+#brief .brief-card-trigger:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+#brief .brief-card-title {display:block;font-weight:700;font-size:clamp(23px,3vw,44px);line-height:1.05;letter-spacing:-.055em;margin:0 0 10px;overflow-wrap:anywhere;}
+#brief .brief-card-summary {display:block;font-size:clamp(15px,1.35vw,19px);line-height:1.35;overflow-wrap:anywhere;}
+#brief .brief-card-action {display:block;font-size:12px;margin-top:18px;text-decoration:underline;text-underline-offset:4px;}
+#brief .brief-card-trigger .brief-less,#brief details[open] .brief-more {display:none;}
+#brief details[open] .brief-less {display:inline;}
+#brief .brief-disclosure-icon {display:inline-block;transition:transform .28s ease;}
+#brief details[open] .brief-disclosure-icon {transform:rotate(45deg);}
+#brief .brief-card-content {margin-top:16px;border-top:1px solid currentColor;padding-top:12px;}
+#brief .brief-card-content p {font-size:clamp(14px,1.15vw,17px);margin:0 0 10px;}
+#brief .brief-card-content p:last-child {margin:0;}
+@media (prefers-reduced-motion:no-preference) {
+  #brief details[open] .brief-card-content {animation:briefDetailsIn .4s cubic-bezier(.16,1,.3,1) both;}
+}
+@keyframes briefDetailsIn {from {opacity:0;transform:translateY(-8px);}to {opacity:1;transform:none;}}
+/* Прокрутка управляет заполнением заголовка; без перехвата колеса. */
+#brief .brief-scroll-stage {--brief-fill:100%;}
+@supports (position:sticky) and ((background-clip:text) or (-webkit-background-clip:text)) {
+  @media (prefers-reduced-motion:no-preference) and (min-height:420px) {
+    #brief.brief-scroll-ready:not(.brief-motion-paused) .brief-scroll-stage::after {
+      content:"";display:block;height:clamp(210px,52vh,440px);
+    }
+    #brief.brief-scroll-ready:not(.brief-motion-paused) .brief-heading {
+      position:sticky;top:var(--brief-header-height,80px);
+      min-height:calc(100vh - var(--brief-header-height,80px));
+      min-height:calc(100svh - var(--brief-header-height,80px));
+      align-content:center;margin:0;padding:24px 0 36px;
+    }
+
+  }
+}
+@media(max-width:700px){
+  #brief .brief-heading {grid-template-columns:minmax(0,1fr);gap:18px;}
+  #brief .brief-heading h2 {font-size:clamp(34px,9vw,63px);}
+  #brief .brief-heading-plane {width:clamp(70px,24vw,125px);justify-self:end;}
+}
+@media print {
+  #brief .brief-scroll-stage {padding:0!important;}
+  #brief .brief-scroll-stage::after {display:none!important;}
+  #brief .brief-heading {position:static!important;min-height:0!important;padding:0!important;}
+  #brief .brief-heading h2 {background:none!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;}
+  #brief .brief-card-action,#brief .brief-disclosure-icon,#brief #brief-motion {display:none!important;}
+}
+
+/* Посимвольное заполнение и указатели маршрута. */
+#brief .brief-heading-copy {position:relative;min-width:0;}
+#brief .brief-heading h2 > .brief-heading-line {display:block;}
+#brief .brief-heading h2 .brief-word {display:inline-block;max-width:100%;overflow-wrap:normal;}
+#brief .brief-heading h2 .brief-letter {display:inline;}
+#brief .brief-flight-cursors,#brief .brief-fill-meter {display:none;}
+@media (prefers-reduced-motion:no-preference) {
+  #brief.brief-scroll-ready:not(.brief-motion-paused) .brief-letter {
+    -webkit-text-stroke:clamp(.65px,.09vw,1.3px) #2348eb;
+    -webkit-text-fill-color:rgba(35,72,235,var(--letter-fill,1));
+  }
+  #brief.brief-scroll-ready:not(.brief-motion-paused) .brief-flight-cursors {display:block;position:absolute;inset:0;pointer-events:none;z-index:2;}
+  #brief .brief-flight-cursor {position:absolute;top:0;left:0;transform:translate(var(--cursor-x,0px),var(--cursor-y,0px));font-size:clamp(10px,1vw,13px);line-height:1.2;font-weight:600;white-space:nowrap;padding:5px 9px;background:#10245e;color:white;}
+  #brief .brief-flight-cursor::before {content:"";position:absolute;top:-10px;left:0;width:13px;height:13px;background:inherit;clip-path:polygon(0 0,100% 42%,51% 58%,33% 100%);}
+  #brief .brief-cursor-nav {background:#dce8ff;color:#10245e;}
+  #brief.brief-scroll-ready:not(.brief-motion-paused) .brief-fill-meter {display:flex;align-items:center;gap:12px;margin-top:clamp(24px,4vw,48px);font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums;}
+  #brief .brief-fill-track {height:1px;flex:1;background:#2348eb33;position:relative;}
+  #brief .brief-fill-track i {position:absolute;left:0;top:-1px;height:3px;width:var(--brief-fill,100%);background:currentColor;}
+}
+@media (max-width:700px){#brief .brief-flight-cursor {padding:4px 6px;}#brief .brief-heading h2 .brief-word {white-space:normal;}}
+@media print{#brief .brief-flight-cursors,#brief .brief-fill-meter{display:none!important;}#brief .brief-letter{-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;}}
+
+/* Identity Lab — посадочный талон. Локальные настройки предпросмотра. */
+#brief .brief-editor-grid {grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr);gap:clamp(22px,3vw,48px);align-items:start;}
+#brief .brief-controls {border-top:1px solid currentColor;padding-top:12px;}
+#brief .ticket-form-meta {display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.08em;margin-bottom:26px;}
+#brief .ticket-form-meta span:last-child {font-size:23px;line-height:1;}
+#brief .ticket-lab {min-width:0;}
+#brief .ticket-toolbar {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+#brief .ticket-layout-buttons {display:flex;flex-wrap:wrap;gap:4px;}
+#brief .ticket-toolbar button {background:white;color:#2348eb;border:1px solid currentColor;padding:8px 10px;font-size:12px;}
+#brief .ticket-toolbar button[aria-pressed=true] {background:#2348eb;color:white;border-color:#2348eb;}
+#brief .ticket-preview {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25%);gap:0;padding:0;min-height:0;position:relative;background:#2348eb;color:white;}
+#brief .ticket-main {display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2.4vw,36px);min-width:0;}
+#brief .ticket-stub {display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;border-left:1px dashed #ffffff99;padding:clamp(12px,1.5vw,24px);min-width:0;}
+#brief .ticket-stub::before,#brief .ticket-stub::after {content:"";position:absolute;left:-9px;width:18px;height:18px;border-radius:50%;background:white;}
+#brief .ticket-stub::before {top:-9px;}#brief .ticket-stub::after {bottom:-9px;}
+#brief .ticket-stub strong {display:block;font-size:clamp(25px,3vw,46px);line-height:1;letter-spacing:-.05em;}
+#brief .ticket-stub b {display:block;font-size:clamp(11px,1.25vw,18px);overflow-wrap:anywhere;}
+#brief .ticket-micro {display:block;font-size:9px;letter-spacing:.06em;line-height:1.4;overflow-wrap:anywhere;}
+#brief .ticket-composition {position:relative;display:grid;align-content:center;min-height:clamp(220px,25vw,360px);padding:24px 12px;gap:12px;min-width:0;}
+#brief .ticket-preview .brief-preview-art {display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0;position:relative;z-index:1;}
+#brief .ticket-preview .brief-preview-art svg {width:52%;max-width:210px;flex-shrink:0;overflow:visible;}
+#brief .ticket-word,#brief .ticket-slogan {min-width:0;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;}
+#brief .ticket-preview #brief-preview-name {display:block;font-size:clamp(25px,4.2vw,68px);overflow-wrap:anywhere;max-width:100%;}
+#brief .ticket-preview #brief-preview-slogan {display:block;font-size:clamp(15px,1.65vw,24px);line-height:1.25;overflow-wrap:anywhere;}
+#brief .ticket-preview[data-ticket-layout=horizontal] .brief-preview-art {flex-direction:row;align-items:center;}
+#brief .ticket-preview[data-ticket-layout=horizontal] .brief-preview-art svg {width:34%;}
+#brief .ticket-preview[data-ticket-layout=horizontal] #brief-preview-name {font-size:clamp(20px,3.2vw,52px);}
+#brief .ticket-guides {position:absolute;inset:10px 0;opacity:0;pointer-events:none;border:1px dashed #ffffff80;background:linear-gradient(90deg,transparent 49.8%,#ffffff55 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#ffffff55 50%,transparent 50.2%);transition:opacity .3s;}
+#brief .ticket-guides i {position:absolute;width:7px;height:7px;background:white;}
+#brief .ticket-guides i:nth-child(1){top:-3px;left:-3px;}#brief .ticket-guides i:nth-child(2){top:-3px;right:-3px;}#brief .ticket-guides i:nth-child(3){bottom:-3px;left:-3px;}#brief .ticket-guides i:nth-child(4){bottom:-3px;right:-3px;}
+#brief .ticket-guides span {position:absolute;top:3px;left:8px;font-size:9px;letter-spacing:.08em;}
+#brief .ticket-preview.ticket-show-grid .ticket-guides {opacity:1;}
+#brief .ticket-route {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:.05em;}
+#brief .ticket-route-line {flex:1;height:1px;background:#ffffff88;position:relative;}
+#brief .ticket-route-line::after {content:"";position:absolute;right:0;top:-2px;border-left:6px solid white;border-top:3px solid transparent;border-bottom:3px solid transparent;}
+#brief .ticket-code svg {display:block;width:100%;height:38px;}
+#brief .ticket-code span {display:block;font-size:9px;letter-spacing:.08em;margin-top:8px;overflow-wrap:anywhere;}
+#brief .ticket-caption {font-size:12px;margin:10px 0 0;}
+#brief .ticket-old-text {position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow-wrap:anywhere;animation:ticketTextOut .32s ease both;}
+@media (prefers-reduced-motion:no-preference) {
+ #brief .ticket-preview .brief-changed {animation:ticketTextIn .38s cubic-bezier(.16,1,.3,1) both;}
+ #brief .ticket-preview.ticket-reassemble .ticket-plane-part:first-child {animation:ticketUpper .8s cubic-bezier(.16,1,.3,1) both;}
+ #brief .ticket-preview.ticket-reassemble .ticket-plane-part:last-child {animation:ticketLower .8s .12s cubic-bezier(.16,1,.3,1) both;}
+ #brief .ticket-preview.ticket-reassemble .ticket-word {animation:ticketTextIn .65s .2s both;}
+ #brief .ticket-code svg.ticket-code-change {animation:ticketScan .42s ease both;}
+ #brief .ticket-preview.ticket-layout-change .brief-preview-art {animation:ticketLayoutIn .45s cubic-bezier(.16,1,.3,1) both;}
+}
+@keyframes ticketTextIn {from {transform:translateY(90%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@keyframes ticketTextOut {to{transform:translateY(-90%);opacity:0;}}
+@keyframes ticketUpper {from{transform:translate(-130px,-100px);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes ticketLower {from{transform:translate(-160px,100px);opacity:0;}to{transform:none;opacity:1;}}
+@keyframes ticketScan {from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0);}}
+@keyframes ticketLayoutIn {from{opacity:.3;transform:scale(.94);}to{opacity:1;transform:none;}}
+@media(max-width:1050px){#brief .brief-editor-grid {grid-template-columns:minmax(0,1fr);}#brief .ticket-composition{min-height:280px;}#brief .ticket-preview #brief-preview-name{font-size:clamp(30px,7vw,80px);}#brief .ticket-preview[data-ticket-layout=horizontal] #brief-preview-name{font-size:clamp(24px,5vw,64px);}}
+@media(max-width:520px){#brief .ticket-preview {grid-template-columns:minmax(0,1fr);}#brief .ticket-stub {border-left:0;border-top:1px dashed #ffffff99;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px;}#brief .ticket-stub::before,#brief .ticket-stub::after{top:-9px;bottom:auto;}#brief .ticket-stub::after{left:auto;right:-9px;}#brief .ticket-stub > .ticket-micro{grid-column:1/-1;}#brief .ticket-composition{min-height:210px;}#brief .ticket-main{gap:14px;}}
+@media(prefers-reduced-motion:reduce){#brief .ticket-old-text{display:none!important;}}
+
+#brief.brief-motion-paused .ticket-old-text{display:none!important;}
+
+/* Длинное название не должно расширять вводный текст. */
+#brief .brief-intro {overflow-wrap:anywhere;}
+
+/* Запас для крайних букв без обрезания анимации по вертикали. */
+#brief .ticket-preview .ticket-word {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+  overflow: visible;
+  clip-path: inset(0 -0.5rem);
+}
+#brief .ticket-preview #brief-preview-name,
+#brief .ticket-preview .ticket-word .ticket-old-text {
+  padding-inline: 0.12em;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#brief .ticket-preview[data-ticket-layout=horizontal] .ticket-word {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* Крупный заголовок брифа на телефонах */
+@media (max-width: 520px) {
+  #brief .brief-heading h2 {
+    font-size: clamp(42px, 16vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+  }
+
+  #brief .brief-heading h2 .brief-word {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Аудитория: схема воздушного маршрута */
+#brief .audience-route-marker { display: none; }
+#brief .audience-station-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: .5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #brief:not(.brief-motion-paused) .audience-route-trace {
+    stroke-dasharray: 100;
+    animation: audience-route-draw 5.4s linear infinite;
+  }
+  #brief:not(.brief-motion-paused) .audience-route-marker {
+    display: block;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: audience-route-travel 5.4s linear infinite;
+  }
+  #brief:not(.brief-motion-paused) .audience-station-ring {
+    animation: audience-station-pulse 5.4s ease-out infinite;
+  }
+  #brief .audience-station-two .audience-station-ring { animation-delay: 2.16s; }
+  #brief .audience-station-three .audience-station-ring { animation-delay: 4.32s; }
+}
+@keyframes audience-route-draw {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes audience-route-travel {
+  0% { transform: translate(32.00px, 108.00px) rotate(0.00deg); opacity: 0; }
+  5% { transform: translate(49.15px, 104.28px) rotate(-24.12deg); opacity: 1; }
+  10% { transform: translate(63.97px, 94.66px) rotate(-39.89deg); opacity: 1; }
+  15% { transform: translate(76.62px, 82.69px) rotate(-45.71deg); opacity: 1; }
+  20% { transform: translate(88.80px, 70.13px) rotate(-45.07deg); opacity: 1; }
+  25% { transform: translate(101.77px, 58.24px) rotate(-39.14deg); opacity: 1; }
+  30% { transform: translate(116.27px, 48.43px) rotate(-28.25deg); opacity: 1; }
+  35% { transform: translate(132.69px, 42.05px) rotate(-13.89deg); opacity: 1; }
+  40% { transform: translate(150.00px, 40.00px) rotate(0.00deg); opacity: 1; }
+  45% { transform: translate(167.62px, 42.13px) rotate(14.15deg); opacity: 1; }
+  50% { transform: translate(183.99px, 48.57px) rotate(28.47deg); opacity: 1; }
+  55% { transform: translate(198.46px, 58.42px) rotate(39.27deg); opacity: 1; }
+  60% { transform: translate(211.40px, 70.33px) rotate(45.13deg); opacity: 1; }
+  65% { transform: translate(223.58px, 82.88px) rotate(45.67deg); opacity: 1; }
+  70% { transform: translate(236.23px, 94.83px) rotate(39.74deg); opacity: 1; }
+  75% { transform: translate(251.08px, 104.37px) rotate(23.82deg); opacity: 1; }
+  77% { transform: translate(257.74px, 106.70px) rotate(14.50deg); opacity: 1; }
+  80% { transform: translate(268.00px, 108.00px) rotate(0.00deg); opacity: 0; }
+  100% { transform: translate(268px, 108px); opacity: 0; }
+}
+@keyframes audience-station-pulse {
+  0% { transform: scale(.75); opacity: .9; }
+  14% { transform: scale(1.6); opacity: 0; }
+  15%, 100% { transform: scale(1); opacity: .45; }
+}
