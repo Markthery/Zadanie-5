@@ -1,259 +1,402 @@
+/*
+ * AERA — раздел «Применение и итог»
+ * Автор раздела: Крылова К. А.
+ * Визуальная доработка макетов в общей стилистике AERA.
+ * Использует существующее состояние из js/result.js.
+ */
 
-/* AERA — применение и итог */
-/* Автор раздела: Крылова К. А. */
-
+/* Редакционная сетка раздела */
 #result {
-  background: #ffffff;
-  color: #2348eb;
+  --result-blue: #2348eb;
+  --result-line: rgba(35, 72, 235, .22);
+  background: #fff;
+  color: var(--result-blue);
+  padding: clamp(52px, 6vw, 100px) 5%;
+  scroll-margin-top: 85px;
 }
 
-.result-kicker {
+#result .result-kicker {
+  margin: 0 0 clamp(34px, 6vw, 76px);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 800;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
-#result > p {
-  font-size: 18px;
+#result > h2 {
+  margin: 0 0 clamp(34px, 5vw, 74px);
+  font-size: clamp(48px, 8.5vw, 136px);
+  font-weight: 900;
+  line-height: .96;
+  letter-spacing: -.075em;
+  max-width: 13ch;
+  overflow-wrap: anywhere;
 }
 
-/* Выбор композиции */
+#result > p:not(.result-kicker) {
+  margin: 0;
+  max-width: 660px;
+  font-size: clamp(17px, 1.65vw, 23px);
+  line-height: 1.45;
+}
 
-.result-controls {
+/* Переключение двух композиций */
+#result .result-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin: 36px 0;
+  gap: 12px;
+  margin: clamp(30px, 4vw, 54px) 0 clamp(42px, 5vw, 72px);
 }
 
-.result-controls button {
-  background: transparent;
-  color: #2348eb;
-  border: 1px solid #2348eb;
+#result .result-controls button {
   padding: 14px 22px;
-  cursor: pointer;
+  border: 1px solid var(--result-blue);
+  border-radius: 0;
+  background: #fff;
+  color: var(--result-blue);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s, color .2s, transform .2s;
 }
 
-.result-controls button[aria-pressed="true"] {
-  background: #2348eb;
-  color: #ffffff;
+#result .result-controls button[aria-pressed="true"] {
+  background: var(--result-blue);
+  color: #fff;
 }
 
-.result-controls button:focus-visible {
-  outline: 3px solid #2348eb;
+#result .result-controls button:hover {
+  transform: translateY(-2px);
+}
+
+#result .result-controls button:focus-visible,
+#result .result-actions button:focus-visible {
+  outline: 3px solid var(--result-blue);
   outline-offset: 4px;
 }
 
-/* Два макета */
-
-.brand-mockups {
+/* Макеты: постер 3:4 и квадратная карточка */
+#result .brand-mockups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  margin: 40px 0 70px;
+  align-items: start;
+  gap: clamp(18px, 2.8vw, 42px);
+  margin: 0 0 clamp(70px, 8vw, 120px);
 }
 
-.brand-mockups article {
+#result .brand-mockups article {
   min-width: 0;
 }
 
-.brand-mockups h3 {
-  font-size: 20px;
-  margin-bottom: 16px;
+#result .brand-mockups h3 {
+  margin: 0 0 18px;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 750;
+  letter-spacing: -.025em;
 }
 
-.brand-mockup {
-  background: var(--mockup-bg, #ffffff);
-  color: var(--mockup-ink, #2348eb);
-  border: 1px solid #2348eb33;
-  padding: 8%;
+#result .brand-mockup {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   min-width: 0;
+  padding: clamp(23px, 5%, 60px);
   overflow: hidden;
   overflow-wrap: anywhere;
+  border: 1px solid color-mix(in srgb, var(--mockup-ink, #2348eb) 18%, transparent);
+  border-radius: 0;
+  background-color: var(--mockup-bg, #fff);
+  color: var(--mockup-ink, #2348eb);
   font-family: var(--mockup-font, 'Onest', Arial, sans-serif);
+  transition: background-color .25s, color .25s;
 }
 
-.brand-mockup::before {
+/* Маршрутные линии и лёгкий цветной свет — не закрывают текст */
+#result .brand-mockup::before {
   content: "";
-  display: block;
-  width: 30%;
-  height: 8px;
-  background: var(--mockup-accent, #2348eb);
+  position: absolute;
+  z-index: -1;
+  inset: -5%;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(circle at 76% 34%,
+      transparent 0 38px,
+      color-mix(in srgb, var(--mockup-accent, #2348eb) 30%, transparent) 39px 40px,
+      transparent 41px 78px),
+    radial-gradient(ellipse at 87% 14%,
+      color-mix(in srgb, var(--mockup-accent, #2348eb) 26%, transparent),
+      transparent 56%);
+  opacity: .8;
 }
 
-.brand-poster {
+/* Векторный самолёт сделан средствами CSS: новый файл с изображением не нужен. */
+#result .brand-mockup::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 16%;
+  right: -14%;
+  width: 112%;
+  height: 35%;
+  background: var(--mockup-ink, #2348eb);
+  opacity: .18;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 170'%3E%3Cpath fill='black' d='M342 77c8 2 14 5 14 8s-6 6-14 8l-122 13-65 53h-36l39-60-93 2-36 25H8l20-41L8 44h21l36 25 93 2-39-60h36l65 53z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 170'%3E%3Cpath fill='black' d='M342 77c8 2 14 5 14 8s-6 6-14 8l-122 13-65 53h-36l39-60-93 2-36 25H8l20-41L8 44h21l36 25 93 2-39-60h36l65 53z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#result .brand-poster {
   aspect-ratio: 3 / 4;
 }
 
-.brand-social {
-  aspect-ratio: 1 / 1;
+#result .brand-social {
+  aspect-ratio: 1;
 }
 
-.mockup-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+#result .mockup-label,
+#result .mockup-name,
+#result .mockup-slogan {
+  position: relative;
+  z-index: 1;
 }
 
-.mockup-name {
+#result .mockup-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+#result .mockup-label::after {
+  content: "FLIGHT / 001";
+  font: 600 10px/1.5 'Onest', Arial, sans-serif;
+  letter-spacing: .08em;
+  text-align: right;
+  opacity: .8;
+}
+
+#result .mockup-name {
   display: block;
-  font-size: clamp(
-    22px,
-    var(--mockup-size, 48px),
-    80px
-  );
+  margin-top: auto;
+  font-size: clamp(34px, calc(var(--mockup-size, 48px) * 1.55), 132px);
   font-weight: var(--mockup-weight, 700);
-  line-height: 1;
-  letter-spacing: -0.06em;
+  letter-spacing: -.075em;
+  line-height: .94;
   overflow-wrap: anywhere;
 }
 
-.mockup-slogan {
-  font-size: clamp(16px, 2vw, 24px);
+#result .mockup-slogan {
+  width: 100%;
+  max-width: 38ch;
+  margin: 0;
+  padding-top: clamp(12px, 2vw, 24px);
+  border-top: 1px solid currentColor;
+  font-size: clamp(14px, 1.5vw, 24px);
+  font-weight: 500;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-/* Альтернативная композиция */
+/* Постер: крупный заголовок внизу; самолёт и маршрут в верхней части */
+#result .brand-poster .mockup-name {
+  max-width: 100%;
+  margin-bottom: clamp(6px, 2vw, 24px);
+}
 
-.brand-mockup.layout-center {
-  text-align: center;
+/* Социальная карточка: более плотная квадратная композиция */
+#result .brand-social::before {
+  background-image:
+    repeating-radial-gradient(circle at 50% 46%,
+      transparent 0 35px,
+      color-mix(in srgb, var(--mockup-accent, #2348eb) 36%, transparent) 36px 37px,
+      transparent 38px 72px),
+    radial-gradient(circle at 54% 40%,
+      color-mix(in srgb, var(--mockup-accent, #2348eb) 20%, transparent),
+      transparent 64%);
+}
+
+#result .brand-social::after {
+  top: 20%;
+  right: 7%;
+  width: 82%;
+  height: 30%;
+  transform: rotate(12deg);
+  opacity: .24;
+}
+
+#result .brand-social .mockup-name {
+  font-size: clamp(30px, calc(var(--mockup-size, 48px) * 1.2), 104px);
+  letter-spacing: -.06em;
+}
+
+/* «По центру» меняет композицию, не отключая оформление. */
+#result .brand-mockup.layout-center {
   align-items: center;
-  justify-content: space-around;
+  text-align: center;
+  justify-content: space-between;
 }
 
-.brand-mockup.layout-center::before {
-  width: 50%;
+#result .brand-mockup.layout-center .mockup-name {
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
-/* Итоговый брендбук */
-
-.brand-summary {
-  border-top: 2px solid #2348eb;
-  padding-top: 32px;
-  margin-top: 60px;
+#result .brand-mockup.layout-center .mockup-slogan {
+  margin-inline: auto;
 }
 
-.brand-summary h3 {
-  font-size: clamp(28px, 4vw, 52px);
+#result .brand-mockup.layout-center .mockup-label {
+  align-self: stretch;
+  text-align: left;
 }
 
-.brand-summary dl {
+/* Сводка брендбука */
+#result .brand-summary {
+  padding-top: clamp(32px, 5vw, 58px);
+  border-top: 2px solid var(--result-blue);
+}
+
+#result .brand-summary h3 {
+  margin: 0 0 28px;
+  font-size: clamp(34px, 5vw, 76px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.065em;
+}
+
+#result .brand-summary dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0 24px;
+  gap: 0 clamp(16px, 3vw, 44px);
+  margin: 0;
 }
 
-.brand-summary dt,
-.brand-summary dd {
+#result .brand-summary dt,
+#result .brand-summary dd {
+  min-width: 0;
   margin: 0;
   padding: 18px 0;
-  border-bottom: 1px solid #2348eb33;
+  border-bottom: 1px solid var(--result-line);
   overflow-wrap: anywhere;
 }
 
-.brand-summary dt {
+#result .brand-summary dt {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#result .brand-summary dd {
+  font-size: 16px;
+}
+
+#result .result-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 46px;
+}
+
+#result .result-actions button {
+  background: var(--result-blue);
+  color: #fff;
+  padding: 16px 27px;
   font-weight: 700;
+  border-radius: 0;
 }
 
-/* Печать и PDF */
-
-.result-actions {
-  margin-top: 48px;
-}
-
-.result-actions button {
-  background: #2348eb;
-  color: white;
-  padding: 16px 28px;
-}
-
-.result-actions p {
+#result .result-actions p {
+  margin: 0;
   font-size: 14px;
 }
 
-/* Телефоны */
-
-@media (max-width: 650px) {
-  .brand-mockups {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .brand-summary dl {
-    grid-template-columns: 1fr;
-  }
-
-  .brand-summary dt {
-    padding-bottom: 4px;
-    border-bottom: none;
-  }
-
-  .brand-summary dd {
-    padding-top: 0;
-  }
-
-  .result-controls button {
-    flex: 1;
-  }
+@media (max-width: 750px) {
+  #result { padding: 52px 5%; }
+  #result > h2 { font-size: clamp(46px, 12vw, 76px); }
+  #result .brand-mockups { grid-template-columns: 1fr; }
+  #result .brand-mockups article { max-width: 620px; width: 100%; }
+  #result .brand-summary dl { grid-template-columns: 1fr; }
+  #result .brand-summary dt { padding-bottom: 3px; border-bottom: none; }
+  #result .brand-summary dd { padding-top: 0; }
 }
 
-/* Печатная версия брендбука */
+@media (max-width: 420px) {
+  #result .brand-mockup { padding: 7%; }
+  #result .mockup-label { font-size: 10px; }
+  #result .mockup-label::after { font-size: 8px; }
+  #result .mockup-name { font-size: clamp(28px, calc(var(--mockup-size, 48px) * 1.15), 76px); }
+  #result .brand-social .mockup-name { font-size: clamp(27px, var(--mockup-size, 48px), 68px); }
+  #result .result-controls button { flex: 1 1 140px; }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  #result .brand-mockup,
+  #result .result-controls button { transition: none; }
+}
+
+/* PDF — две самостоятельные страницы: макеты и паспорт бренда. */
 @media print {
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
+  @page { size: A4; margin: 12mm; }
 
-  header,
-  #home,
-  #brief,
-  #color,
-  #type,
-  footer,
-  .result-controls,
-  .result-actions {
+  header, #home, #brief, #color, #type, footer,
+  #result .result-controls, #result .result-actions {
     display: none !important;
   }
 
   #result {
     display: block !important;
-    padding: 0;
-    border: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    scroll-margin-top: 0;
+    color: #2348eb;
+    background: white;
   }
 
-  .brand-mockups {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+  #result .result-kicker { margin: 0 0 12mm; font-size: 10px; }
+  #result > h2 { margin: 0 0 7mm; font-size: 32px; }
+  #result > p:not(.result-kicker) { font-size: 12px; }
+
+  #result .brand-mockups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8mm;
+    margin: 9mm 0 0;
   }
 
-  .brand-mockup {
-    print-color-adjust: exact;
+  #result .brand-mockups article,
+  #result .brand-mockup { break-inside: avoid; }
+
+  #result .brand-mockup {
+    box-shadow: none;
+    padding: 8%;
     -webkit-print-color-adjust: exact;
-    break-inside: avoid;
+    print-color-adjust: exact;
   }
 
-  .brand-mockups article,
-  .brand-summary {
-    break-inside: avoid;
+  #result .brand-mockups h3 { font-size: 12px; margin-bottom: 4mm; }
+  #result .mockup-name { font-size: clamp(25px, calc(var(--mockup-size, 48px) * .85), 55px); }
+  #result .brand-social .mockup-name { font-size: clamp(24px, calc(var(--mockup-size, 48px) * .7), 48px); }
+  #result .mockup-slogan { font-size: 12px; }
+  #result .mockup-label { font-size: 8px; }
+  #result .mockup-label::after { font-size: 7px; }
+
+  #result .brand-summary {
+    break-before: page;
+    page-break-before: always;
+    margin: 0;
+    padding: 12mm 0 0;
+    border-top: 2px solid #2348eb;
   }
 
-  .brand-mockup .mockup-name {
-    font-size: clamp(20px, 4vw, 42px);
-  }
-
-  .brand-summary {
-    margin-top: 24px;
-  }
-
-  .brand-summary dt,
-  .brand-summary dd {
-    padding: 8px 0;
-  }
+  #result .brand-summary h3 { font-size: 29px; margin-bottom: 12mm; }
+  #result .brand-summary dl { grid-template-columns: 1fr 2fr; }
+  #result .brand-summary dt,
+  #result .brand-summary dd { padding: 7px 0; font-size: 10px; }
 }
